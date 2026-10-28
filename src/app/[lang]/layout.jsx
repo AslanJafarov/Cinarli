@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import GoogleTagManager from "@/components/GoogleTagManager";
 import SiteClosedBanner from "@/components/SiteClosedBanner";
 import YandexMetrika from "@/components/YandexMetrika";
 import { hasLocale, locales } from "@/i18n/config";
@@ -52,6 +53,7 @@ export default async function RootLayout({ children, params }) {
         </I18nProvider>
         <SiteClosedBanner />
         <YandexMetrika />
+        <GoogleTagManager />
       </body>
     </html>
   );
