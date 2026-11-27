@@ -11,8 +11,19 @@ const port = parseInt(process.env.PORT, 10) || 3000;
 const app = next({ dev: false, port });
 const handle = app.getRequestHandler();
 
-app
-  .prepare()
+async function prepareSite() {
+  try {
+    const { applySavedCopyMigration } = await import('./src/lib/savedCopyMigration.js');
+    const result = await applySavedCopyMigration();
+    if (result.status === 'applied') console.log(`[content] Excel copy updated; revision ${result.revision}; backup ${result.backupFile}`);
+  } catch (error) {
+    // Keep serving the saved content if it changed since the approved spreadsheet was prepared.
+    console.error('[content] Excel copy update skipped; saved content unchanged:', error.message);
+  }
+  return app.prepare();
+}
+
+prepareSite()
   .then(() => {
     const server = createServer((req, res) => {
       handle(req, res);

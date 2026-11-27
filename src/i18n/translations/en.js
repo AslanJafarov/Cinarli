@@ -5,8 +5,8 @@ const en = {
     meta: {
       homeTitle: "Çinarlı Park",
       homeDescription:
-        "Çinarlı Park is a residential complex that balances family life, a green courtyard and easy access to the city.",
-      apartmentsTitle: "Choose your apartment | Çinarlı Park",
+        "Çinarlı Park is a residential complex that brings together family life, a green courtyard and easy access to the city.",
+      apartmentsTitle: "Select an Apartment | Çinarlı Park",
       contactTitle: "Contact | Çinarlı Park",
       apartmentTitle: "{id} | Çinarlı Park",
       apartmentNotFound: "Apartment not found | Çinarlı Park",
@@ -36,8 +36,8 @@ const en = {
       imageAlt: "Çinarlı Park residential complex",
       titleLines: ["In the city.", "Closer to nature."],
       description:
-        "Çinarlı Park is a residential complex that balances family life, a green courtyard and easy access to the city.",
-      primary: "Choose an apartment",
+        "Çinarlı Park is a residential complex that brings together family life, a green courtyard and easy access to the city.",
+      primary: "Select an Apartment",
       secondary: "Explore the project",
     },
     quickSearch: {
@@ -88,7 +88,7 @@ const en = {
       calculate: "Calculate",
       monthly: "monthly payment",
       remaining: "Remaining amount",
-      talkToManager: "Talk to a sales manager",
+      talkToManager: "Contact Our Sales Team",
     },
     apartments: {
       floorSummary: { other: "floor {count}" },
@@ -119,10 +119,10 @@ const en = {
       others: "Other apartments",
       paymentTitle: "Calculate your payment",
       calculator: "Payment calculator",
-      talkToManager: "Talk to a sales manager",
+      talkToManager: "Contact Our Sales Team",
     },
     // Shown under every form that asks for a phone number (personal data consent).
-    consent: "By pressing “Send”, you agree that our sales team may use your phone number to contact you.",
+    consent: "By clicking “Send”, you agree that our sales team may use your phone number to contact you.",
     news: {
       title: "News",
       subtitle: "Construction progress, the sales office and the latest project updates.",
@@ -151,6 +151,7 @@ const en = {
     },
     footer: {
       navLabel: "Site links",
+      shortNumber: "Short number",
     },
     seo: {
       ogLocale: "en_US",
@@ -163,7 +164,7 @@ const en = {
       breadcrumbContact: "Contact",
       breadcrumbGallery: "Gallery",
       ogSubtitle: "{location} · new residential complex",
-      ogButton: "CHOOSE AN APARTMENT",
+      ogButton: "SELECT AN APARTMENT",
       ogApartmentMeta: "Building {building} · Apartment {unit}",
     },
     notFound: {
@@ -213,7 +214,7 @@ const en = {
 
   projectStats: [
     { label: "buildings" },
-    { label: "enclosed courtyard" },
+    { value: "1.5 ha", label: "enclosed courtyard" },
     { label: "apartments" },
     { value: "2 levels", label: "underground parking" },
   ],
@@ -229,12 +230,12 @@ const en = {
     },
     {
       title: "Quick contact",
-      description: "WhatsApp, a call, a request or a sales manager — in one click.",
+      description: "WhatsApp, a call or a callback request — reach our sales manager in one click.",
     },
   ],
 
   apartmentPage: {
-    title: "Choose your apartment",
+    title: "Select an Apartment",
     subtitle: "Filter and compare available apartments with ease.",
   },
 
@@ -282,21 +283,21 @@ const en = {
       {
         value: "2 levels",
         label: "Underground parking",
-        description: "A practical solution for comfortable living.",
+        description: "Cars stay underground, so the courtyard is left to pedestrians.",
       },
       {
         label: "Security",
-        description: "A practical solution for comfortable living.",
+        description: "Round-the-clock security of the territory.",
       },
       {
-        value: "Family zones",
+        value: "Kids’ zones",
         label: "Play and relaxation areas",
-        description: "A practical solution for comfortable living.",
+        description: "Playgrounds and quiet places to relax.",
       },
       {
-        value: "Green spaces",
-        label: "The heart of the courtyard",
-        description: "A practical solution for comfortable living.",
+        value: "1.5 ha",
+        label: "Green spaces",
+        description: "The heart of the courtyard. Trees and landscaped green zones.",
       },
     ],
   },
@@ -374,7 +375,7 @@ const en = {
         { label: "Phone" },
         { label: "WhatsApp", value: "Message us in one click" },
         { label: "Opening hours" },
-        { label: "Address" },
+        { label: "Address", value: "Baku, Abay Kunanbayev Street" },
       ],
     },
     faqTitle: "Frequently asked questions",
@@ -382,12 +383,12 @@ const en = {
       {
         question: "How is the apartment price calculated?",
         answer:
-          "The price depends on the area, floor, view and finishing option. Our sales manager will give you the exact price of the apartment you choose.",
+          "The price depends on the area, floor and view. Our sales manager will give you the exact price of the apartment you choose.",
       },
       {
-        question: "What is the down payment?",
+        question: "What payment options are available?",
         answer:
-          "The down payment starts at 20% of the apartment price. The rest can be paid in interest-free instalments over up to 36 months.",
+          "You can buy an apartment with a cash payment, an instalment plan or a mortgage with a 20% down payment.",
       },
       {
         question: "Can I reserve an apartment online?",
@@ -397,12 +398,12 @@ const en = {
       {
         question: "Are renovated apartments available?",
         answer:
-          "Yes. Apartments are available as shell and core, white box or fully finished. We share details about finishing packages at the sales office.",
+          "No, apartments are handed over unfinished.",
       },
       {
         question: "When will construction be completed?",
         answer:
-          "Phase one is scheduled for handover in Q4 2027, and phase two by the end of 2028.",
+          "The project is scheduled for handover by January 2027.",
       },
     ],
     meetingLabel: "Book a meeting",
@@ -417,10 +418,10 @@ const en = {
 
   constructionProgress: {
     title: "Construction progress.",
-    subtitle: "Follow the progress transparently, date by date.",
+    subtitle: "Track our progress, date by date.",
     featured: {
       date: "September 2026",
-      title: "Building B — facade and interior works",
+      title: "Building B — façade and interior works completed",
       progressLabel: "Overall progress",
     },
     updates: [
@@ -443,7 +444,7 @@ const en = {
     description:
       "Leave your number — our sales team will contact you during working hours.",
     actions: [
-      { label: "Choose an apartment" },
+      { label: "Select an Apartment" },
       { label: "Get advice" },
       { label: "Location" },
     ],
@@ -501,7 +502,7 @@ const en = {
     stats: [
       { label: "buildings" },
       { label: "apartments" },
-      { label: "enclosed courtyard" },
+      { value: "1.5 ha", label: "enclosed courtyard" },
       { value: "2 levels", label: "underground parking" },
     ],
     features: [
@@ -514,7 +515,7 @@ const en = {
         description: "A car-free courtyard and greenery every day.",
       },
       {
-        title: "Close to the city",
+        title: "Everything within reach",
         description: "Easy access to work, schools and services.",
       },
     ],

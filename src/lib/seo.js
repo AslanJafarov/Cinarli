@@ -1,7 +1,7 @@
 import { siteUrl } from "./siteUrl";
 import { defaultLocale, localizeHref, locales } from "@/i18n/config";
 import { getContent } from "@/i18n/content";
-import { translate } from "@/i18n/format";
+import { formatArea, translate } from "@/i18n/format";
 
 export { siteUrl };
 
@@ -77,7 +77,7 @@ function apartmentVars(apartment, locale) {
   return {
     siteName: seo.siteName,
     rooms: apartment.rooms,
-    area: apartment.area,
+    area: formatArea(apartment.area, locale),
     building: apartment.building,
     unit: apartment.unit,
     balconies: apartment.balconies,
@@ -132,7 +132,7 @@ export function complexJsonLd(locale = defaultLocale) {
       : undefined,
     amenityFeature: advantages.items.map((item) => ({
       "@type": "LocationFeatureSpecification",
-      name: `${item.value} · ${item.label}`,
+      name: [item.value, item.label].filter(Boolean).join(" · "),
       value: true,
     })),
   };

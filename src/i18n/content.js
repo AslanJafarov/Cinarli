@@ -86,7 +86,16 @@ function localize({ mode, data, translations: saved }, locale) {
   }
 
   const dictionary = { ...translationSeed(locale), ...saved?.[locale] };
-  return { ...translateValue(data, dictionary), ui: localizedUi };
+  const localizedData = translateValue(data, dictionary);
+  // Saved translations share text keys: "2 mərtəbə" is also a project statistic.
+  // The full Russian parking heading already includes its level count.
+  if (locale === "ru") {
+    const parking = ru.advantages.items[0];
+    localizedData.advantages.items = localizedData.advantages.items.map((item) =>
+      item.label === parking.label ? { ...item, value: parking.value } : item,
+    );
+  }
+  return { ...localizedData, ui: localizedUi };
 }
 export function getContent(locale) {
   const key = hasLocale(locale) ? locale : defaultLocale;

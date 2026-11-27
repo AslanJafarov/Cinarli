@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { uploadJpegDataUri } from "@/lib/media";
 import { getContent } from "@/i18n/content";
-import { translate } from "@/i18n/format";
+import { formatArea, translate } from "@/i18n/format";
 import { assetDataUri, ogFonts, toJpegResponse } from "@/lib/og";
 
 export const alt = "Çinarlı Park";
@@ -68,7 +68,7 @@ export default async function ApartmentOpengraphImage({ params }) {
               {translate(ui.apartment.roomsTitle, { count: apartment.rooms }).toLocaleUpperCase(lang)}
             </div>
             <div style={{ marginTop: 12, fontSize: 104, fontWeight: 700, lineHeight: 1 }}>
-              {translate(ui.common.area, { value: apartment.area })}
+              {translate(ui.common.area, { value: formatArea(apartment.area, lang) })}
             </div>
             <div style={{ marginTop: 22, fontSize: 28, color: "#6b6a63" }}>
               {translate(ui.seo.ogApartmentMeta, {

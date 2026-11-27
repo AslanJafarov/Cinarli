@@ -1,0 +1,461 @@
+{
+  "id": "2026-11-27-excel-copy-v1",
+  "description": "User-approved spreadsheet copy corrections; privacy policy and cookie notice deferred.",
+  "edits": [
+    {
+      "path": [
+        "advantages",
+        "description"
+      ],
+      "before": [
+        "Sadəcə bina deyil - ailə həyatı üçün planlanmış mühit."
+      ],
+      "after": "Sadəcə bina deyil — ailə həyatı üçün düşünülmüş mühit."
+    },
+    {
+      "path": [
+        "advantages",
+        "items",
+        0,
+        "label"
+      ],
+      "before": [
+        "Yeraltı parking"
+      ],
+      "after": "Yeraltı parkinq"
+    },
+    {
+      "path": [
+        "advantages",
+        "items",
+        0,
+        "description"
+      ],
+      "before": [
+        "Daha rahat yaşayış üçün praktik həll."
+      ],
+      "after": "Avtomobillər yeraltında park olunur, həyət isə sakinlər üçün azad qalır."
+    },
+    {
+      "path": [
+        "advantages",
+        "items",
+        1,
+        "description"
+      ],
+      "before": [
+        "Daha rahat yaşayış üçün praktik həll."
+      ],
+      "after": "Ərazinin gecə-gündüz mühafizəsi."
+    },
+    {
+      "path": [
+        "advantages",
+        "items",
+        2,
+        "description"
+      ],
+      "before": [
+        "Daha rahat yaşayış üçün praktik həll."
+      ],
+      "after": "Oyun meydançaları və sakit istirahət guşələri."
+    },
+    {
+      "path": [
+        "advantages",
+        "items",
+        3,
+        "value"
+      ],
+      "before": [
+        "Yaşıl sahələr"
+      ],
+      "after": "1,5 ha"
+    },
+    {
+      "path": [
+        "advantages",
+        "items",
+        3,
+        "label"
+      ],
+      "before": [
+        "Həyətin əsas elementi"
+      ],
+      "after": "Yaşıl sahələr"
+    },
+    {
+      "path": [
+        "advantages",
+        "items",
+        3,
+        "description"
+      ],
+      "before": [
+        "Daha rahat yaşayış üçün praktik həll."
+      ],
+      "after": "Həyətin əsas elementi. Ağaclar və abadlaşdırılmış yaşıl zonalar."
+    },
+    {
+      "path": [
+        "apartmentPage",
+        "title"
+      ],
+      "before": [
+        "Mənzilini seç"
+      ],
+      "after": "Mənzilinizi seçin"
+    },
+    {
+      "path": [
+        "apartmentPage",
+        "subtitle"
+      ],
+      "before": [
+        "Mövcud mənzilləri rahat şəkildə filtrlə və müqayisə et."
+      ],
+      "after": "Mövcud mənzilləri rahatlıqla filtrləyin və müqayisə edin."
+    },
+    {
+      "path": [
+        "contactPage",
+        "faqs",
+        1,
+        "question"
+      ],
+      "before": [
+        "Hansı ödəmə şərtləri var?",
+        "İlkin ödəniş neçə faizdir?"
+      ],
+      "after": "Hansı ödəniş şərtləri var?"
+    },
+    {
+      "path": [
+        "contactPage",
+        "faqs",
+        1,
+        "answer"
+      ],
+      "before": [
+        "Mənzilləri nəğd, hissəvi və 20% ilkin ödəniş ilə ipoteka ilə əldə edə bilərsiniz.",
+        "İlkin ödəniş mənzil dəyərinin 20%-dən başlayır. Qalan məbləği 36 ayadək faizsiz daxili hissəli ödənişlə ödəmək mümkündür."
+      ],
+      "after": "Mənzili nağd, hissə-hissə ödəniş planı ilə və ya 20% ilkin ödənişlə ipoteka vasitəsilə ala bilərsiniz."
+    },
+    {
+      "path": [
+        "contactPage",
+        "faqs",
+        3,
+        "answer"
+      ],
+      "before": [
+        "Xeyr, mənzillər ancaq təmirsiz halda təhvil verilir.",
+        "Bəli. Mənzilləri qara karkas, ağ karkas və ya tam təmirli variantda almaq olar. Təmir paketləri barədə ətraflı məlumatı satış ofisində təqdim edirik."
+      ],
+      "after": "Xeyr, mənzillər yalnız təmirsiz təhvil verilir."
+    },
+    {
+      "path": [
+        "contactPage",
+        "faqs",
+        4,
+        "answer"
+      ],
+      "before": [
+        "Layihə 2027-ci ilin yanvarına kimi təhvil veriləcək.",
+        "Birinci mərhələnin təhvili 2027-ci ilin IV rübünə, ikinci mərhələnin təhvili isə 2028-ci ilin sonuna planlaşdırılır."
+      ],
+      "after": "Layihənin 2027-ci ilin yanvar ayınadək təhvil verilməsi planlaşdırılır."
+    },
+    {
+      "path": [
+        "contactPage",
+        "meetingLabel"
+      ],
+      "before": [
+        "Görüş təyin et"
+      ],
+      "after": "Görüş təyin edin"
+    },
+    {
+      "path": [
+        "footer",
+        "description"
+      ],
+      "before": [
+        "Nömrənizi bölüşün — satış komandamız iş saatlarında sizinlə əlaqə saxlayacaq.",
+        "Nömrənizi qoyun — satış komandamız iş saatlarında sizinlə əlaqə saxlayacaq."
+      ],
+      "after": "Nömrənizi qeyd edin — satış komandamız iş saatları ərzində sizinlə əlaqə saxlayacaq."
+    },
+    {
+      "path": [
+        "footer",
+        "actions",
+        0,
+        "label"
+      ],
+      "before": [
+        "Mənzil seç"
+      ],
+      "after": "Mənzil seçin"
+    },
+    {
+      "path": [
+        "footer",
+        "actions",
+        1,
+        "label"
+      ],
+      "before": [
+        "Məsləhət al"
+      ],
+      "after": "Konsultasiya alın"
+    },
+    {
+      "path": [
+        "footer",
+        "form",
+        "submitLabel"
+      ],
+      "before": [
+        "Göndər"
+      ],
+      "after": "Göndərin"
+    },
+    {
+      "path": [
+        "gallery",
+        "subtitle"
+      ],
+      "before": [
+        "Eksteryer, həyət, mənzil planları və layihə atmosferi."
+      ],
+      "after": "Eksteryer, həyət, mənzil planları və layihənin ab-havası."
+    },
+    {
+      "path": [
+        "locationInfo",
+        "nearby",
+        1,
+        "name"
+      ],
+      "before": [
+        "244 saylı məktəb"
+      ],
+      "after": "244 nömrəli məktəb"
+    },
+    {
+      "path": [
+        "projectFeatures",
+        2,
+        "description"
+      ],
+      "before": [
+        "1 kliklə WhatsApp, zəng, sorğu və satış meneceri ilə əlaqə."
+      ],
+      "after": "Bir kliklə WhatsApp, zəng və ya sorğu vasitəsilə satış meneceri ilə əlaqə saxlayın."
+    },
+    {
+      "path": [
+        "projectOverview",
+        "stats",
+        2,
+        "value"
+      ],
+      "before": [
+        "1.5 ha"
+      ],
+      "after": "1,5 ha"
+    },
+    {
+      "path": [
+        "projectOverview",
+        "features",
+        2,
+        "title"
+      ],
+      "before": [
+        "Şəhərə yaxın"
+      ],
+      "after": "Hər şey əlçatan"
+    },
+    {
+      "path": [
+        "projectOverview",
+        "features",
+        2,
+        "description"
+      ],
+      "before": [
+        "İş, məktəb və xidmətlərə rahat bağlantı."
+      ],
+      "after": "İşə, məktəbə və xidmət obyektlərinə rahat gediş-gəliş."
+    },
+    {
+      "path": [
+        "projectStats",
+        1,
+        "value"
+      ],
+      "before": [
+        "1.5 ha"
+      ],
+      "after": "1,5 ha"
+    },
+    {
+      "path": [
+        "quickSearch",
+        "buttonLabel"
+      ],
+      "before": [
+        "Mövcud mənzilləri göstər"
+      ],
+      "after": "Mövcud mənzilləri göstərin"
+    },
+    {
+      "path": [
+        "seo",
+        "apartments",
+        "description"
+      ],
+      "before": [
+        "Çınarlı Park-da mənzilləri otaq sayı, sahə, mərtəbə və statusa görə seçin: planlar, otaqların sahələri və mövcudluq.",
+        "Çinarlı Park-da mənzilləri otaq sayı, sahə, mərtəbə və statusa görə seçin: planlar, otaqların sahələri və mövcudluq."
+      ],
+      "after": "Çinarlı Parkda mənzilləri otaq sayı, sahə və binaya görə seçin: planlar, otaqların sahələri və mövcudluq."
+    },
+    {
+      "path": [
+        "seo",
+        "news",
+        "description"
+      ],
+      "before": [
+        "Çınarlı Park-dan son xəbərlər: tikintinin gedişi, satış ofisi və layihə ilə bağlı yeniliklər.",
+        "Çinarlı Park-dan son xəbərlər: tikintinin gedişi, satış ofisi və layihə ilə bağlı yeniliklər."
+      ],
+      "after": "Çinarlı Parkdan son xəbərlər: tikintinin gedişi, satış ofisi və layihə ilə bağlı yeniliklər."
+    },
+    {
+      "path": [
+        "contactPage",
+        "faqs",
+        0,
+        "answer"
+      ],
+      "before": [
+        "Qiymət mənzilin sahəsi, mərtəbəsi, baxış istiqaməti və təmir seçimi əsasında hesablanır. Seçdiyiniz mənzilin dəqiq qiymətini satış menecerimiz təqdim edəcək."
+      ],
+      "after": "Qiymət mənzilin sahəsi, mərtəbəsi və baxış istiqaməti əsasında hesablanır. Seçdiyiniz mənzilin dəqiq qiymətini satış menecerimiz təqdim edəcək.",
+      "optional": true
+    }
+  ],
+  "translations": {
+    "ru": {
+      "Sadəcə bina deyil — ailə həyatı üçün düşünülmüş mühit.": "Не просто здание — среда, спланированная для семейной жизни.",
+      "Yeraltı parkinq": "Двухуровневый подземный паркинг",
+      "Avtomobillər yeraltında park olunur, həyət isə sakinlər üçün azad qalır.": "Автомобили — под землёй, двор остаётся для пешеходов.",
+      "Ərazinin gecə-gündüz mühafizəsi.": "Круглосуточная охрана территории.",
+      "Oyun meydançaları və sakit istirahət guşələri.": "Детские площадки и тихие места для отдыха.",
+      "1,5 ha": "1,5 га",
+      "Yaşıl sahələr": "Зелёные зоны",
+      "Həyətin əsas elementi. Ağaclar və abadlaşdırılmış yaşıl zonalar.": "Главный элемент двора. Деревья и благоустроенные зелёные зоны.",
+      "Mənzilinizi seçin": "Выберите квартиру",
+      "Mövcud mənzilləri rahatlıqla filtrləyin və müqayisə edin.": "Удобно фильтруйте и сравнивайте свободные квартиры.",
+      "Hansı ödəniş şərtləri var?": "Какие условия оплаты доступны?",
+      "Mənzili nağd, hissə-hissə ödəniş planı ilə və ya 20% ilkin ödənişlə ipoteka vasitəsilə ala bilərsiniz.": "Квартиру можно приобрести за наличный расчёт, в рассрочку или в ипотеку с первоначальным взносом 20%.",
+      "Xeyr, mənzillər yalnız təmirsiz təhvil verilir.": "Нет, квартиры передаются только без отделки.",
+      "Layihənin 2027-ci ilin yanvar ayınadək təhvil verilməsi planlaşdırılır.": "Сдача проекта планируется к январю 2027 года.",
+      "Görüş təyin edin": "Записаться на встречу",
+      "Nömrənizi qeyd edin — satış komandamız iş saatları ərzində sizinlə əlaqə saxlayacaq.": "Оставьте номер — отдел продаж свяжется с вами в рабочее время.",
+      "Mənzil seçin": "Выбрать квартиру",
+      "Konsultasiya alın": "Консультация",
+      "Göndərin": "Отправить",
+      "Eksteryer, həyət, mənzil planları və layihənin ab-havası.": "Экстерьер, двор, планировки квартир и атмосфера проекта.",
+      "244 nömrəli məktəb": "Школа № 244",
+      "Bir kliklə WhatsApp, zəng və ya sorğu vasitəsilə satış meneceri ilə əlaqə saxlayın.": "WhatsApp, звонок или заявка — свяжитесь с менеджером по продажам в один клик.",
+      "Hər şey əlçatan": "Всё рядом",
+      "İşə, məktəbə və xidmət obyektlərinə rahat gediş-gəliş.": "Удобный доступ к работе, школам и сервисам.",
+      "Mövcud mənzilləri göstərin": "Показать свободные квартиры",
+      "Çinarlı Parkda mənzilləri otaq sayı, sahə və binaya görə seçin: planlar, otaqların sahələri və mövcudluq.": "Выбирайте квартиры в Çinarlı Park по числу комнат, площади, этажу и статусу: планировки, площади комнат и наличие.",
+      "Çinarlı Parkdan son xəbərlər: tikintinin gedişi, satış ofisi və layihə ilə bağlı yeniliklər.": "Последние новости Çinarlı Park: ход строительства, офис продаж и обновления проекта.",
+      "Gündəlik rahatlıq üçün": "Преимущества, продуманные",
+      "İstirahət zonaları": "Детские зоны",
+      "Layihəni yaxından görün.": "Взгляните на проект поближе.",
+      "Qiymət mənzilin sahəsi və mərtəbəsi əsasında hesablanır. Seçdiyiniz mənzilin dəqiq qiymətini satış menecerimiz təqdim edəcək.": "Цена зависит от площади и этажа. Точную стоимость выбранной квартиры сообщит наш менеджер по продажам.",
+      "Mənzil seçiminizə uyğun nümunə ödəniş planını saniyələr içində görün.": "Узнайте предварительный график платежей для выбранной квартиры всего за несколько секунд.",
+      "Tikintinin gedişi.": "Ход строительства",
+      "İrəliləyişi tarix üzrə şəffaf şəkildə izləyin.": "Следите за прогрессом строительства и знакомьтесь с обновлениями по датам.",
+      "Korpus B - fasad və daxili işlər tamamlandı": "Корпус B — завершены фасадные и внутренние работы",
+      "Çinarlı Park gündəlik şəhər rahatlığını, ailə həyatı və yaşıllıqla birləşdirən müasir yaşayış kompleksidir.": "Çinarlı Park — современный жилой комплекс, который объединяет городской комфорт, семейную жизнь и зелёную среду.",
+      "İş saatları:": "Часы работы:",
+      "Ünvan:": "Адрес:",
+      "Bakı şəhəri, Abay Kunanbayev küçəsi": "Баку, улица Абая Кунанбаева",
+      "Çinarlı Park Residence": "Çinarlı Park Residence",
+      "Çinarlı Park. Bütün hüquqlar qorunur.": "Çinarlı Park. Все права защищены.",
+      "Çinarlı Park saytı yenilənir və tezliklə yenidən sizinlə olacaq. Mənzillər haqqında məlumat almaq üçün nömrənizi bizimlə bölüşün, satış komandamız sizinlə ən qısa zamanda  əlaqə saxlayacaq.": "Çinarlı Park saytı yenilənir və tezliklə yenidən sizinlə olacaq. Mənzillər haqqında məlumat almaq üçün nömrənizi bizimlə bölüşün, satış komandamız sizinlə ən qısa zamanda  əlaqə saxlayacaq.",
+      "Çinarlı Park": "Çinarlı Park",
+      "Çinarlı Park — Bakıda yeni tikili mənzillər": "Çinarlı Park — новостройки в Баку",
+      "Çinarlı Park — Bakının Binəqədi rayonunda yaşıl, avtomobilsiz həyətli yeni yaşayış kompleksi. 2 və 3 otaqlı mənzillər, yeraltı parkinq, metroya yaxın.": "Çinarlı Park — новый жилой комплекс с зелёным двором без машин в Бинагадинском районе Баку. 2- и 3-комнатные квартиры, подземный паркинг, рядом метро.",
+      "Çinarlı Park satış ofisi: telefon, WhatsApp, iş saatları və ünvan. Qiymət, ilkin ödəniş və rezerv barədə tez-tez verilən suallar.": "Офис продаж Çinarlı Park: телефон, WhatsApp, часы работы и адрес. Частые вопросы о цене, первоначальном взносе и бронировании.",
+      "Çinarlı Park fotoqalereyası: yaşayış binalarının eksteryeri, mənzil interyerləri, balkonlar, həyət və mənzil planları.": "Фотогалерея Çinarlı Park: экстерьер жилых домов, интерьеры квартир, балконы, двор и планировки.",
+      "Qonaq otağı": "Гостиная",
+      "Hol": "Холл",
+      "Sanitar qovşaq": "Санузел",
+      "Sanitar qovşaq 1": "Санузел 1",
+      "Sanitar qovşaq 2": "Санузел 2"
+    },
+    "en": {
+      "Sadəcə bina deyil — ailə həyatı üçün düşünülmüş mühit.": "Not just a building — an environment planned for family life.",
+      "Yeraltı parkinq": "Underground parking",
+      "Avtomobillər yeraltında park olunur, həyət isə sakinlər üçün azad qalır.": "Cars stay underground, so the courtyard is left to pedestrians.",
+      "Ərazinin gecə-gündüz mühafizəsi.": "Round-the-clock security of the territory.",
+      "Oyun meydançaları və sakit istirahət guşələri.": "Playgrounds and quiet places to relax.",
+      "1,5 ha": "1.5 ha",
+      "Yaşıl sahələr": "Green spaces",
+      "Həyətin əsas elementi. Ağaclar və abadlaşdırılmış yaşıl zonalar.": "The heart of the courtyard. Trees and landscaped green zones.",
+      "Mənzilinizi seçin": "Select an Apartment",
+      "Mövcud mənzilləri rahatlıqla filtrləyin və müqayisə edin.": "Filter and compare available apartments with ease.",
+      "Hansı ödəniş şərtləri var?": "What payment options are available?",
+      "Mənzili nağd, hissə-hissə ödəniş planı ilə və ya 20% ilkin ödənişlə ipoteka vasitəsilə ala bilərsiniz.": "You can buy an apartment with a cash payment, an instalment plan or a mortgage with a 20% down payment.",
+      "Xeyr, mənzillər yalnız təmirsiz təhvil verilir.": "No, apartments are handed over unfinished.",
+      "Layihənin 2027-ci ilin yanvar ayınadək təhvil verilməsi planlaşdırılır.": "The project is scheduled for handover by January 2027.",
+      "Görüş təyin edin": "Book a meeting",
+      "Nömrənizi qeyd edin — satış komandamız iş saatları ərzində sizinlə əlaqə saxlayacaq.": "Leave your number — our sales team will contact you during working hours.",
+      "Mənzil seçin": "Select an Apartment",
+      "Konsultasiya alın": "Get advice",
+      "Göndərin": "Send",
+      "Eksteryer, həyət, mənzil planları və layihənin ab-havası.": "Exterior, courtyard, floor plans and the atmosphere of the project.",
+      "244 nömrəli məktəb": "School No. 244",
+      "Bir kliklə WhatsApp, zəng və ya sorğu vasitəsilə satış meneceri ilə əlaqə saxlayın.": "WhatsApp, a call or a callback request — reach our sales manager in one click.",
+      "Hər şey əlçatan": "Everything within reach",
+      "İşə, məktəbə və xidmət obyektlərinə rahat gediş-gəliş.": "Easy access to work, schools and services.",
+      "Mövcud mənzilləri göstərin": "Show available apartments",
+      "Çinarlı Parkda mənzilləri otaq sayı, sahə və binaya görə seçin: planlar, otaqların sahələri və mövcudluq.": "Choose apartments at Çinarlı Park by rooms, area, floor and status: floor plans, room areas and availability.",
+      "Çinarlı Parkdan son xəbərlər: tikintinin gedişi, satış ofisi və layihə ilə bağlı yeniliklər.": "The latest from Çinarlı Park: construction progress, the sales office and project updates.",
+      "İstirahət zonaları": "Kids’ zones",
+      "Qiymət mənzilin sahəsi və mərtəbəsi əsasında hesablanır. Seçdiyiniz mənzilin dəqiq qiymətini satış menecerimiz təqdim edəcək.": "The price depends on the area and floor. Our sales manager will give you the exact price of the apartment you choose.",
+      "İrəliləyişi tarix üzrə şəffaf şəkildə izləyin.": "Track our progress, date by date.",
+      "Korpus B - fasad və daxili işlər tamamlandı": "Building B — façade and interior works completed",
+      "İş saatları:": "Opening hours:",
+      "Ünvan:": "Address:",
+      "Bakı şəhəri, Abay Kunanbayev küçəsi": "Baku, Abay Kunanbayev Street",
+      "Çinarlı Park gündəlik şəhər rahatlığını, ailə həyatı və yaşıllıqla birləşdirən müasir yaşayış kompleksidir.": "Çinarlı Park is a modern residential complex that brings together city convenience, family life and greenery.",
+      "Çinarlı Park Residence": "Çinarlı Park Residence",
+      "Çinarlı Park. Bütün hüquqlar qorunur.": "Çinarlı Park. All rights reserved.",
+      "Çinarlı Park saytı yenilənir və tezliklə yenidən sizinlə olacaq. Mənzillər haqqında məlumat almaq üçün nömrənizi bizimlə bölüşün, satış komandamız sizinlə ən qısa zamanda  əlaqə saxlayacaq.": "Çinarlı Park saytı yenilənir və tezliklə yenidən sizinlə olacaq. Mənzillər haqqında məlumat almaq üçün nömrənizi bizimlə bölüşün, satış komandamız sizinlə ən qısa zamanda  əlaqə saxlayacaq.",
+      "Çinarlı Park": "Çinarlı Park",
+      "Çinarlı Park — Bakıda yeni tikili mənzillər": "Çinarlı Park — new-build apartments in Baku",
+      "Çinarlı Park — Bakının Binəqədi rayonunda yaşıl, avtomobilsiz həyətli yeni yaşayış kompleksi. 2 və 3 otaqlı mənzillər, yeraltı parkinq, metroya yaxın.": "Çinarlı Park is a new residential complex with a green, car-free courtyard in Baku's Binagadi district. 2- and 3-room apartments, underground parking, close to the metro.",
+      "Çinarlı Park satış ofisi: telefon, WhatsApp, iş saatları və ünvan. Qiymət, ilkin ödəniş və rezerv barədə tez-tez verilən suallar.": "Çinarlı Park sales office: phone, WhatsApp, opening hours and address. FAQs about price, down payment and reservations.",
+      "Çinarlı Park fotoqalereyası: yaşayış binalarının eksteryeri, mənzil interyerləri, balkonlar, həyət və mənzil planları.": "Çinarlı Park photo gallery: building exteriors, apartment interiors, balconies, courtyard and floor plans.",
+      "Qonaq otağı": "Living room",
+      "Hol": "Hall",
+      "Sanitar qovşaq": "Bathroom",
+      "Sanitar qovşaq 1": "Bathroom 1",
+      "Sanitar qovşaq 2": "Bathroom 2"
+    }
+  }
+}

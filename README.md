@@ -60,6 +60,10 @@ Two host constraints shaped these steps: the account is capped at 2 GB, so the b
 
 After each deployment check `/`, `/admin/login` (the password form must render), a login, and that saved content, photos and leads are still there. For code rollback, deploy the previous commit the same way; keep the same `DATA_DIR`. Never restore an old `leads.json` merely to roll back code.
 
+The approved November 27 spreadsheet corrections also update admin-saved content on the first production startup. Before accepting requests, `server.js` applies migration `2026-11-27-excel-copy-v1`: it checks the expected old wording, validates the proposed content, and saves an exact copy of the original `site.json` under `DATA_DIR/backups/site-before-2026-11-27-excel-copy-v1-<id>.json`. The migration preserves apartment identifiers and numbers, areas, prices, construction percentages, contacts, media, leads and maintenance settings. Privacy-policy links and the cookie notice remain deferred.
+
+The update increments the content revision and records its ID in `site.json` under `appliedMigrations`. Later restarts leave subsequent admin edits alone. Unexpected source wording or a failed backup leaves the saved content unchanged and logs `[content] Excel copy update skipped` for review; the site still starts. A code rollback does not roll back saved content. If a content rollback is needed, stop content writes and restore the corresponding `site.json` backup only, keeping current leads and uploads.
+
 TLS is a host task: renew the certificate/full chain for both hostnames, verify HTTPS, then redirect HTTP and the alternate hostname to the canonical HTTPS origin. Test admin paths and query preservation. Configure renewal and add HSTS only after HTTPS is verified.
 
 ## Backup and recovery

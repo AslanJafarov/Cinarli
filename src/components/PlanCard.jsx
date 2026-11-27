@@ -8,7 +8,7 @@ import plan3Room11495 from "../assets/plans/3-otaq-114-95.jpg";
 import plan3Room11635 from "../assets/plans/3-otaq-116-35.jpg";
 import plan3Room9666 from "../assets/plans/3-otaq-96-66.jpg";
 import { useI18n } from "../i18n/client";
-import { translate } from "../i18n/format";
+import { formatArea, formatRoomName, translate } from "../i18n/format";
 
 // Keys are the `plan` values in src/data/mock.js apartments.
 export const planImages = {
@@ -41,7 +41,7 @@ export default function PlanCard({ apartment, variant = "compact", className = "
   const { locale, content } = useI18n();
   const { ui } = content;
   const styles = variants[variant];
-  const areaText = (value) => translate(ui.common.area, { value });
+  const areaText = (value) => translate(ui.common.area, { value: formatArea(value, locale) });
   const plan = planSource(apartment);
   const [viewing, setViewing] = useState(false);
   const planAlt = translate(ui.planCard.planAlt, { count: apartment.rooms }, locale);
@@ -78,7 +78,7 @@ export default function PlanCard({ apartment, variant = "compact", className = "
                 className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-[1.5cqw]"
               >
                 <span className="font-bold">
-                  {index + 1}. {room.name}
+                  {index + 1}. {formatRoomName(room.name, locale)}
                 </span>
                 <span className="font-semibold text-[#2a6a4e]">
                   {areaText(room.area)}

@@ -39,6 +39,9 @@ export default async function Footer() {
     content.footer;
   const { ui } = content;
   const year = new Date().getFullYear();
+  const pageLinks = links.filter((link) =>
+    link.label.trim() !== "*3553" && link.href !== "tel:*3553",
+  );
 
   return (
     <footer data-admin-preview="footer" className="w-full border-t border-[#16201b]/8 bg-[#f6f4ef] px-page pb-[clamp(28px,2.6vw,52px)] pt-[clamp(48px,4.4vw,88px)] text-[#16201b]">
@@ -78,7 +81,7 @@ export default async function Footer() {
           © {year} {copyright}
         </span>
         {/* Each bullet stays on the same line as its link, so none dangles at a line end */}
-        {links.map((link) => (
+        {pageLinks.map((link) => (
           <span
             key={link.label}
             className="inline-flex items-center gap-x-[clamp(8px,0.7vw,14px)] whitespace-nowrap"
@@ -92,6 +95,15 @@ export default async function Footer() {
             </FooterLink>
           </span>
         ))}
+        <span className="inline-flex items-center gap-x-[clamp(8px,0.7vw,14px)] whitespace-nowrap">
+          <span aria-hidden="true">•</span>
+          <a
+            href="tel:*3553"
+            className="transition-colors hover:text-[#16201b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24573f]"
+          >
+            {ui.footer.shortNumber}: *3553
+          </a>
+        </span>
       </nav>
     </footer>
   );

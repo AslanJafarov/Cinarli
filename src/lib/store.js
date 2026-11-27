@@ -22,7 +22,7 @@ export const MEDIA_NAME = /^[a-f0-9-]{36}\.webp$/;
  * mode "production": the site shows the saved data. Apartments start empty; every other section
  * the admin hasn't saved yet (texts, section photos, gallery, news) falls back to mock.js.
  */
-const emptyStore = { mode: "mock", data: {}, translations: {}, savedAt: null, revision: 0 };
+const emptyStore = { mode: "mock", data: {}, translations: {}, savedAt: null, revision: 0, appliedMigrations: [] };
 
 let cached = { mtimeMs: -1, store: emptyStore };
 
@@ -40,6 +40,7 @@ export function readStore({ strict = false } = {}) {
       const object = (value) => value && typeof value === "object" && !Array.isArray(value);
       if (!object(parsed) || !["mock", "production"].includes(parsed.mode) ||
           !object(parsed.data) || (parsed.translations !== undefined && !object(parsed.translations)) ||
+          (parsed.appliedMigrations !== undefined && (!Array.isArray(parsed.appliedMigrations) || parsed.appliedMigrations.some((id) => typeof id !== "string"))) ||
           !Number.isSafeInteger(parsed.revision ?? 0) || (parsed.revision ?? 0) < 0) {
         throw new Error("site.json has an invalid shape");
       }
@@ -54,6 +55,7 @@ export function readStore({ strict = false } = {}) {
             : {},
           savedAt: parsed.savedAt ?? null,
           revision: parsed.revision ?? 0,
+          appliedMigrations: parsed.appliedMigrations ?? [],
         },
       };
     } catch (error) {
@@ -76,17 +78,19 @@ async function writeStore(store) {
 
 // Shared by compiled route/action modules in this Node process. The host must run one writer.
 const writes = globalThis[Symbol.for("cinarli.siteWrites")] ??= { queue: Promise.resolve() };
-function transaction(expectedRevision, change) {
+function transaction(expectedRevision, change, { cleanupUploads = true } = {}) {
   const run = writes.queue.then(async () => {
     const store = readStore({ strict: true });
     if (!Number.isSafeInteger(expectedRevision) || expectedRevision !== store.revision) {
       throw new Error("Məlumatlar başqa pəncərədə dəyişib. JSON ixrac ilə qaralamanı saxlayın, səhifəni yeniləyin və dəyişiklikləri birləşdirin.");
     }
-    const next = { ...change(store), revision: store.revision + 1 };
+    const changed = await change(store);
+    if (!changed) return store;
+    const next = { ...changed, revision: store.revision + 1 };
     validateContent(productionData(next.data), next.translations);
     await writeStore(next);
     // Cleanup failure must not turn a committed save into a reported failure.
-    await removeUnusedUploads(next.data).catch(() => console.error("[storage] upload cleanup failed"));
+    if (cleanupUploads) await removeUnusedUploads(next.data).catch(() => console.error("[storage] upload cleanup failed"));
     return next;
   });
   writes.queue = run.catch(() => {});
@@ -144,6 +148,35 @@ export async function saveData(data, translations = {}, expectedRevision) {
 export async function saveMode(mode, expectedRevision) {
   if (!["production", "mock"].includes(mode)) throw new Error("Rejim düzgün deyil.");
   return transaction(expectedRevision, (store) => ({ ...store, mode }));
+}
+
+// Run during startup, before accepting requests, using the same revision and write queue as admin saves.
+export async function migrateSavedContent(id, transform) {
+  if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw new Error("Invalid content migration id");
+  if (!fs.existsSync(storeFile)) return { status: "no-saved-content" };
+  const initial = readStore({ strict: true });
+  let backupFile;
+  const next = await transaction(initial.revision, async (store) => {
+    if (store.appliedMigrations.includes(id)) return null;
+    const proposed = transform(store.data, store.translations);
+    validateContent(productionData(proposed.data), proposed.translations);
+    const original = await fs.promises.readFile(storeFile);
+    const originalStore = JSON.parse(original.toString("utf8"));
+    if ((originalStore.revision ?? 0) !== store.revision) throw new Error("Content changed before migration backup");
+    const backups = path.join(dataDir, "backups");
+    await fs.promises.mkdir(backups, { recursive: true, mode: 0o700 });
+    backupFile = path.join(backups, `site-before-${id}-${randomUUID()}.json`);
+    await fs.promises.writeFile(backupFile, original, { flag: "wx", mode: 0o600 });
+    return {
+      ...originalStore,
+      ...store,
+      data: proposed.data,
+      translations: proposed.translations,
+      appliedMigrations: [...store.appliedMigrations, id],
+      savedAt: new Date().toISOString(),
+    };
+  }, { cleanupUploads: false });
+  return { status: backupFile ? "applied" : "already-applied", revision: next.revision, backupFile };
 }
 
 /** Re-encodes an uploaded image as WebP (also strips metadata) and stores it. */

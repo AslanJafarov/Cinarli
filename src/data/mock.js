@@ -2,7 +2,7 @@
 
 export const projectStats = [
   { value: "6", label: "bina" },
-  { value: "1.5 ha", label: "qapalı həyət" },
+  { value: "1,5 ha", label: "qapalı həyət" },
   { value: "420", label: "mənzil" },
   { value: "2 mərtəbə", label: "yeraltı parkinq" },
 ];
@@ -18,7 +18,7 @@ export const projectFeatures = [
   },
   {
     title: "Sürətli əlaqə",
-    description: "1 kliklə WhatsApp, zəng, sorğu və satış meneceri ilə əlaqə.",
+    description: "Bir kliklə WhatsApp, zəng və ya sorğu vasitəsilə satış meneceri ilə əlaqə saxlayın.",
   },
 ];
 
@@ -32,8 +32,8 @@ export const siteImages = {
 };
 
 export const apartmentPage = {
-  title: "Mənzilini seç",
-  subtitle: "Mövcud mənzilləri rahat şəkildə filtrlə və müqayisə et.",
+  title: "Mənzilinizi seçin",
+  subtitle: "Mövcud mənzilləri rahatlıqla filtrləyin və müqayisə edin.",
 };
 
 export const apartmentStatuses = {
@@ -214,7 +214,7 @@ apartments.push(
 
 export const advantages = {
   titleLines: ["Gündəlik rahatlıq üçün", "düşünülmüş üstünlüklər."],
-  description: "Sadəcə bina deyil - ailə həyatı üçün planlanmış mühit.",
+  description: "Sadəcə bina deyil — ailə həyatı üçün düşünülmüş mühit.",
   highlight: {
     title: "Avtomobilsiz yaşıl həyət",
     descriptionLines: [
@@ -225,30 +225,30 @@ export const advantages = {
   items: [
     {
       value: "2 mərtəbə",
-      label: "Yeraltı parking",
-      description: "Daha rahat yaşayış üçün praktik həll.",
+      label: "Yeraltı parkinq",
+      description: "Avtomobillər yeraltında park olunur, həyət isə sakinlər üçün azad qalır.",
     },
     {
       value: "24/7",
       label: "Təhlükəsizlik",
-      description: "Daha rahat yaşayış üçün praktik həll.",
+      description: "Ərazinin gecə-gündüz mühafizəsi.",
     },
     {
       value: "Ailə zonaları",
       label: "Uşaq və istirahət məkanları",
-      description: "Daha rahat yaşayış üçün praktik həll.",
+      description: "Oyun meydançaları və sakit istirahət guşələri.",
     },
     {
-      value: "Yaşıl sahələr",
-      label: "Həyətin əsas elementi",
-      description: "Daha rahat yaşayış üçün praktik həll.",
+      value: "1,5 ha",
+      label: "Yaşıl sahələr",
+      description: "Həyətin əsas elementi. Ağaclar və abadlaşdırılmış yaşıl zonalar.",
     },
   ],
 };
 
 export const gallery = {
   title: "Layihəni yaxından görün.",
-  subtitle: "Eksteryer, həyət, mənzil planları və layihə atmosferi.",
+  subtitle: "Eksteryer, həyət, mənzil planları və layihənin ab-havası.",
   photoCount: 42,
   videoCount: 6,
   // First image is the large one; `key` maps to a file in src/assets/gallery.
@@ -320,7 +320,7 @@ export const locationInfo = {
     {
       key: "school",
       label: "Məktəb",
-      name: "244 saylı məktəb",
+      name: "244 nömrəli məktəb",
       location: { lat: 40.429518, lng: 49.853152 },
       time: "5 dəq",
       types: ["school", "primary_school", "secondary_school"],
@@ -361,8 +361,8 @@ export const contactPage = {
     details: [
       { label: "Telefon", value: "+994 50 000 00 00" },
       { label: "WhatsApp", value: "1 kliklə yazın" },
-      { label: "İş saatları", value: "10:00 - 19:00" },
-      { label: "Ünvan", value: locationInfo.address },
+      { label: "İş saatları:", value: "09:00–18:00" },
+      { label: "Ünvan:", value: "Bakı şəhəri, Abay Kunanbayev küçəsi" },
     ],
     phoneHref: "tel:+994500000000",
     whatsappHref: "https://wa.me/994500000000",
@@ -372,12 +372,12 @@ export const contactPage = {
     {
       question: "Mənzillərin qiyməti necə hesablanır?",
       answer:
-        "Qiymət mənzilin sahəsi, mərtəbəsi, baxış istiqaməti və təmir seçimi əsasında hesablanır. Seçdiyiniz mənzilin dəqiq qiymətini satış menecerimiz təqdim edəcək.",
+        "Qiymət mənzilin sahəsi, mərtəbəsi və baxış istiqaməti əsasında hesablanır. Seçdiyiniz mənzilin dəqiq qiymətini satış menecerimiz təqdim edəcək.",
     },
     {
-      question: "İlkin ödəniş neçə faizdir?",
+      question: "Hansı ödəniş şərtləri var?",
       answer:
-        "İlkin ödəniş mənzil dəyərinin 20%-dən başlayır. Qalan məbləği 36 ayadək faizsiz daxili hissəli ödənişlə ödəmək mümkündür.",
+        "Mənzili nağd, hissə-hissə ödəniş planı ilə və ya 20% ilkin ödənişlə ipoteka vasitəsilə ala bilərsiniz.",
     },
     {
       question: "Mənzili onlayn rezerv etmək olar?",
@@ -387,15 +387,15 @@ export const contactPage = {
     {
       question: "Təmirli mənzil seçimi varmı?",
       answer:
-        "Bəli. Mənzilləri qara karkas, ağ karkas və ya tam təmirli variantda almaq olar. Təmir paketləri barədə ətraflı məlumatı satış ofisində təqdim edirik.",
+        "Xeyr, mənzillər yalnız təmirsiz təhvil verilir.",
     },
     {
       question: "Tikintinin təhvil tarixi nə vaxtdır?",
       answer:
-        "Birinci mərhələnin təhvili 2027-ci ilin IV rübünə, ikinci mərhələnin təhvili isə 2028-ci ilin sonuna planlaşdırılır.",
+        "Layihənin 2027-ci ilin yanvar ayınadək təhvil verilməsi planlaşdırılır.",
     },
   ],
-  meetingLabel: "Görüş təyin et",
+  meetingLabel: "Görüş təyin edin",
 };
 
 // Initial values for the illustrative payment calculator.
@@ -433,24 +433,24 @@ export const constructionProgress = {
 // Home: search card under the hero; its fields are the rooms, area and floor apartmentFilters.
 export const quickSearch = {
   title: "Sürətli mənzil axtarışı",
-  buttonLabel: "Mövcud mənzilləri göstər",
+  buttonLabel: "Mövcud mənzilləri göstərin",
 };
 
 export const footer = {
   title: "Şəhərin içində. Təbiətə daha yaxın.",
   subtitle: "Mənzil seçimi və satış yönümlü rəqəmsal təcrübə.",
   description:
-    "Nömrənizi qoyun — satış komandamız iş saatlarında sizinlə əlaqə saxlayacaq.",
+    "Nömrənizi qeyd edin — satış komandamız iş saatları ərzində sizinlə əlaqə saxlayacaq.",
   // `style`: "dark", "light" or "outline".
   actions: [
-    { label: "Mənzil seç", href: "/menziller", style: "dark" },
-    { label: "Məsləhət al", href: "/elaqe", style: "light" },
+    { label: "Mənzil seçin", href: "/menziller", style: "dark" },
+    { label: "Konsultasiya alın", href: "/elaqe", style: "light" },
     { label: "Yerləşmə", href: "/#yerlesme", style: "outline" },
   ],
   form: {
     title: "Sizə zəng edək",
     phoneLabel: "Telefon nömrəsi",
-    submitLabel: "Göndər",
+    submitLabel: "Göndərin",
     successMessage:
       "Təşəkkürlər! Satış komandamız tezliklə sizinlə əlaqə saxlayacaq.",
   },
@@ -515,7 +515,7 @@ export const seo = {
   apartments: {
     title: "Mənzillər — 2 və 3 otaqlı yeni tikili mənzillər",
     description:
-      "Çinarlı Park-da mənzilləri otaq sayı, sahə, mərtəbə və statusa görə seçin: planlar, otaqların sahələri və mövcudluq.",
+      "Çinarlı Parkda mənzilləri otaq sayı, sahə və binaya görə seçin: planlar, otaqların sahələri və mövcudluq.",
   },
   contact: {
     title: "Əlaqə — satış ofisi",
@@ -525,7 +525,7 @@ export const seo = {
   news: {
     title: "Xəbərlər — tikinti və layihə yenilikləri",
     description:
-      "Çinarlı Park-dan son xəbərlər: tikintinin gedişi, satış ofisi və layihə ilə bağlı yeniliklər.",
+      "Çinarlı Parkdan son xəbərlər: tikintinin gedişi, satış ofisi və layihə ilə bağlı yeniliklər.",
   },
   gallery: {
     title: "Qalereya — layihənin fotoları",
@@ -541,7 +541,7 @@ export const projectOverview = {
   stats: [
     { value: "6", label: "bina" },
     { value: "420", label: "mənzil" },
-    { value: "1.5 ha", label: "qapalı həyət" },
+    { value: "1,5 ha", label: "qapalı həyət" },
     { value: "2 mərtəbə", label: "yeraltı parkinq" },
   ],
   features: [
@@ -554,8 +554,8 @@ export const projectOverview = {
       description: "Avtomobilsiz həyət və gündəlik yaşıl mühit.",
     },
     {
-      title: "Şəhərə yaxın",
-      description: "İş, məktəb və xidmətlərə rahat bağlantı.",
+      title: "Hər şey əlçatan",
+      description: "İşə, məktəbə və xidmət obyektlərinə rahat gediş-gəliş.",
     },
   ],
 };

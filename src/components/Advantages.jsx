@@ -61,10 +61,14 @@ export default async function Advantages() {
               key={item.label}
               className="flex min-h-[clamp(180px,12.65vw,240px)] flex-col max-md:min-h-0 rounded-[clamp(18px,1.6vw,30px)] bg-white px-[clamp(20px,1.8vw,34px)] pb-[clamp(20px,1.6vw,30px)] pt-[clamp(20px,1.7vw,32px)]"
             >
-              <p className="text-[clamp(22px,1.75vw,33px)] leading-tight text-[#2a5a40]">
-                {item.value}
-              </p>
-              <h3 className="mt-[clamp(10px,1.05vw,20px)] text-[clamp(14px,1.1vw,21px)] leading-tight">
+              {item.value && (
+                <p className="text-[clamp(22px,1.75vw,33px)] leading-tight text-[#2a5a40]">
+                  {item.value}
+                </p>
+              )}
+              <h3 className={item.value
+                ? "mt-[clamp(10px,1.05vw,20px)] text-[clamp(14px,1.1vw,21px)] leading-tight"
+                : "text-[clamp(22px,1.75vw,33px)] leading-tight text-[#2a5a40]"}>
                 {item.label}
               </h3>
               <hr className="mt-[clamp(14px,1.75vw,33px)] border-t-2 border-[#ebe8e1]" />

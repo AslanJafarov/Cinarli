@@ -7,7 +7,7 @@ import MobileActionBar from "./MobileActionBar";
 import PlanCard from "./PlanCard";
 import { useI18n } from "../i18n/client";
 import { localizeHref } from "../i18n/config";
-import { translate } from "../i18n/format";
+import { formatArea, translate } from "../i18n/format";
 import { defaultFilterValues, filterQuery, filterValuesFromQuery } from "../lib/apartmentFilters";
 
 const statusStyles = {
@@ -39,7 +39,7 @@ export default function ApartmentPicker() {
     content;
   const t = ui.apartments;
   const roomsText = (count) => translate(ui.common.rooms, { count }, locale);
-  const areaText = (value) => translate(ui.common.area, { value });
+  const areaText = (value) => translate(ui.common.area, { value: formatArea(value, locale) });
   const apartmentHref = (id) => localizeHref(locale, `/menziller/${id}`);
 
   const clearedFilterValues = Object.fromEntries(

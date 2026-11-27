@@ -6,14 +6,14 @@ import CallbackLink from "./CallbackLink";
 import MobileActionBar from "./MobileActionBar";
 import PlanCard from "./PlanCard";
 import { localizeHref } from "../i18n/config";
-import { translate } from "../i18n/format";
+import { formatArea, formatRoomName, translate } from "../i18n/format";
 import { getI18n } from "../i18n/server";
 
 export default async function ApartmentDetail({ apartment }) {
   const { locale, content } = await getI18n();
   const { apartmentStatuses, apartments, ui } = content;
   const t = ui.apartment;
-  const areaText = (value) => translate(ui.common.area, { value });
+  const areaText = (value) => translate(ui.common.area, { value: formatArea(value, locale) });
 
   const areaRows = [
     ...apartment.layout,
@@ -82,7 +82,7 @@ export default async function ApartmentDetail({ apartment }) {
                     className="flex h-[clamp(46px,3.7vw,72px)] items-center justify-between gap-4 border-b border-[#16201b]/8 last:border-b-0"
                   >
                     <dt className="text-[clamp(13px,1vw,19px)] text-[#6c6b65]">
-                      {row.name}
+                      {formatRoomName(row.name, locale)}
                     </dt>
                     <dd className="text-[clamp(13px,1vw,19px)] font-bold">
                       {areaText(row.area)}
