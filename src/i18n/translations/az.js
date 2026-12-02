@@ -54,6 +54,15 @@ export const ui = {
   },
   location: {
     mapTitle: "Çinarlı Park xəritədə — {address}",
+    project: "Çinarlı Parkdan",
+    onFoot: "Piyada",
+    projectEstimate: "Layihənin təxmini piyada vaxtı",
+    estimateNote: "Vaxtlar layihənin təxmini göstəriciləridir. Faktiki marşrut və piyada vaxtı fərqlənə bilər.",
+    selectPlace: "Yaxınlıqdakı məkanı seçin",
+    selectPlaceHint: "Xəritədə baxmaq üçün siyahıdan bir məkan seçin.",
+    openGoogleMaps: "Google Maps-də marşrut",
+    resetMap: "Layihəyə qayıt",
+    routeUnavailable: "Piyada marşrutu hazırda xəritədə göstərilə bilmir. Google Maps-də marşruta baxa bilərsiniz.",
   },
   empty: {
     noApartmentsTitle: "Hazırda satışda mənzil yoxdur",

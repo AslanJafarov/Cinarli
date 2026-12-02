@@ -55,6 +55,15 @@ const en = {
     },
     location: {
       mapTitle: "Çinarlı Park on the map — {address}",
+      project: "From Çinarlı Park",
+      onFoot: "On foot",
+      projectEstimate: "Project's estimated walking time",
+      estimateNote: "Walking times are estimates provided by the project. Routes and actual walking times may differ.",
+      selectPlace: "Explore the neighbourhood",
+      selectPlaceHint: "Select a nearby place to see its location on the map.",
+      openGoogleMaps: "Directions in Google Maps",
+      resetMap: "Back to the project",
+      routeUnavailable: "The walking route is currently unavailable on this map. You can open directions in Google Maps.",
     },
     empty: {
       noApartmentsTitle: "No apartments are available right now",

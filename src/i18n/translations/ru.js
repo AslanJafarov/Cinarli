@@ -60,6 +60,15 @@ const ru = {
     },
     location: {
       mapTitle: "Çinarlı Park на карте — {address}",
+      project: "От Çinarlı Park",
+      onFoot: "Пешком",
+      projectEstimate: "Оценка времени пешком от проекта",
+      estimateNote: "Время указано по оценке проекта. Фактический маршрут и время в пути могут отличаться.",
+      selectPlace: "Изучите окрестности",
+      selectPlaceHint: "Выберите место рядом, чтобы увидеть его на карте.",
+      openGoogleMaps: "Маршрут в Google Maps",
+      resetMap: "Вернуться к проекту",
+      routeUnavailable: "Пеший маршрут сейчас недоступен на этой карте. Его можно открыть в Google Maps.",
     },
     empty: {
       noApartmentsTitle: "Сейчас нет квартир в продаже",

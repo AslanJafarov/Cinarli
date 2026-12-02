@@ -1,0 +1,29 @@
+.map {
+  position: absolute;
+  inset: 0;
+  background: #e9e7e1;
+}
+.projectPin {
+  border: 2px solid white;
+  border-radius: 8px;
+  background: #24503a;
+  color: white;
+  padding: 8px 11px;
+  font: 600 11px/1.2 var(--font-noto-sans), sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px #0003;
+}
+.timeBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #9aa0a6;
+  border-radius: 5px;
+  padding: 7px 10px;
+  background: white;
+  color: #202124;
+  font: 500 15px/1.2 var(--font-noto-sans), sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px #0002;
+}
+.timeBadge svg { width: 19px; height: 19px; }

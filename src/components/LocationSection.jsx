@@ -1,21 +1,6 @@
 import { translate } from "../i18n/format";
 import { getI18n } from "../i18n/server";
-import { getNearbyPlaces, hasNearbyApiKey } from "../lib/nearby";
 import NearbyMap from "./NearbyMap";
-
-// Live nearest places + walking minutes; falls back to the typed values in mock.js.
-async function loadNearby(address, nearby) {
-  if (!hasNearbyApiKey()) return null;
-  try {
-    return await getNearbyPlaces(
-      address,
-      nearby.map(({ key, types }) => ({ key, types })),
-    );
-  } catch (error) {
-    console.error("[LocationSection] Nearby lookup failed:", error);
-    return null;
-  }
-}
 
 export default async function LocationSection() {
   const { locale, content } = await getI18n();
@@ -23,21 +8,7 @@ export default async function LocationSection() {
     content.locationInfo;
   const { ui } = content;
 
-  const live = await loadNearby(address, nearby);
-
-  const places = nearby.map((place) => {
-    const found = live?.places.find((item) => item.key === place.key);
-    return {
-      key: place.key,
-      label: place.label,
-      time: found?.minutes
-        ? translate(ui.common.minutes, { count: found.minutes }, locale)
-        : place.time,
-      name: found?.name ?? place.name ?? null,
-      location: found?.location ?? place.location ?? null,
-      polyline: found?.polyline ?? null,
-    };
-  });
+  const places = nearby.map(({ key, label, name, time, location }) => ({ key, label, name, time, location }));
 
   return (
     <section
@@ -53,12 +24,13 @@ export default async function LocationSection() {
 
       <NearbyMap
         address={address}
-        origin={live?.origin ?? origin}
+        origin={origin}
         places={places}
         nearbyTitle={nearbyTitle}
         routeLabel={routeLabel}
         locale={locale}
         mapTitle={translate(ui.location.mapTitle, { address })}
+        labels={ui.location}
       />
     </section>
   );

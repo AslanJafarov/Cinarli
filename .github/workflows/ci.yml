@@ -25,7 +25,7 @@ jobs:
 
   # The shared host cannot build the site (2 GB memory cap kills `next build`), so the build
   # happens here and only the finished .next folder is copied to the server.
-  # Needs one repository secret: DEPLOY_SSH_KEY, the private half of an SSH key authorized in
+  # Needs DEPLOY_SSH_KEY, the private half of an SSH key authorized in
   # cPanel → SSH Access. Without it this job just reports that it was skipped.
   deploy:
     needs: check
@@ -52,9 +52,17 @@ jobs:
       - if: steps.key.outputs.present == 'true'
         run: npm ci
       - if: steps.key.outputs.present == 'true'
+        name: Verify production Maps configuration
+        run: |
+          test -n "$NEXT_PUBLIC_GOOGLE_MAPS_API_KEY" || { echo "::error::NEXT_PUBLIC_GOOGLE_MAPS_API_KEY repository secret is required for route labels."; exit 1; }
+        env:
+          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+      - if: steps.key.outputs.present == 'true'
         run: npm run build && rm -rf .next/cache && tar -czf cinarli-next.tar.gz .next
         env:
           NEXT_PUBLIC_SITE_URL: https://chinarlipark.az
+          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+          NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID }}
           NEXT_TELEMETRY_DISABLED: '1'
       - if: steps.key.outputs.present == 'true'
         run: |
