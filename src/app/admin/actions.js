@@ -9,6 +9,7 @@ import { isSheetConfigured, syncToSheet } from "@/lib/leadSheet";
 import { clearFailures, clientIp, lockRemaining, recordFailure } from "@/lib/loginLimit";
 import { setMaintenance } from "@/lib/maintenance";
 import { saveData, saveMode } from "@/lib/store";
+import { planWalkingRoute } from "@/lib/walkingRouteService";
 
 // Every public page reads the saved data, so all of them are rebuilt.
 function refreshSite() {
@@ -58,6 +59,15 @@ export async function saveSiteData(data, translations, expectedRevision) {
     return { savedAt: store.savedAt, revision: store.revision };
   } catch (error) {
     return { error: error.code ? "Yadda saxlanmadı. Saxlama qovluğunu və faylları yoxlayın." : error.message };
+  }
+}
+
+export async function calculateLocationRoute(origin, destination) {
+  await requireAdmin();
+  try {
+    return { route: await planWalkingRoute(origin, destination) };
+  } catch (error) {
+    return { error: error.name === "TimeoutError" ? "Marşrut xidməti gecikir. Yenidən yoxlayın." : error.message };
   }
 }
 

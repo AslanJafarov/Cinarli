@@ -62,6 +62,11 @@ export const ui = {
     selectPlaceHint: "Xəritədə baxmaq üçün siyahıdan bir məkan seçin.",
     openGoogleMaps: "Google Maps-də marşrut",
     resetMap: "Layihəyə qayıt",
+    allPlaces: "Hamısı", mapView: "Xəritə görünüşü", inBuilding: "Layihənin binasında",
+    mapUnavailable: "İnteraktiv xəritə açılmadı. Alternativ xəritə göstərilir; məkan siyahısı və marşrut keçidləri işləyir.",
+    zoomIn: "Yaxınlaşdır", zoomOut: "Uzaqlaşdır", resetBearing: "Şimala yönəlt",
+    scrollHelp: "Xəritəni yaxınlaşdırmaq üçün Ctrl düyməsini saxlayın", scrollHelpMac: "Xəritəni yaxınlaşdırmaq üçün ⌘ düyməsini saxlayın",
+    touchHelp: "Xəritəni iki barmaqla hərəkət etdirin", attribution: "Xəritə mənbələri",
     routeUnavailable: "Piyada marşrutu hazırda xəritədə göstərilə bilmir. Google Maps-də marşruta baxa bilərsiniz.",
   },
   empty: {

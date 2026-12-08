@@ -7,6 +7,7 @@ import { logout, saveSiteData, setMaintenanceMode, setSiteMode } from "@/app/adm
 import ApartmentsEditor from "./ApartmentsEditor";
 import { MAIN_SECTIONS, TEXT_GROUPS } from "./adminConfig";
 import { ValueEditor } from "./FieldEditor";
+import LocationEditor from "./LocationEditor";
 import GalleryEditor from "./GalleryEditor";
 import SitePreview from "./SitePreview";
 import LeadsEditor from "./LeadsEditor";
@@ -689,6 +690,8 @@ export default function AdminDashboard({
               buildingOptions={buildingOptions}
               onChange={(updater) => updateSection("apartments", updater)}
             />
+          ) : activeSection.key === "locationInfo" ? (
+            <LocationEditor value={data.locationInfo} onChange={(updater) => updateSection("locationInfo", updater)} />
           ) : activeSection.key === "gallery" ? (
             <GalleryEditor
               gallery={data.gallery}

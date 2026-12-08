@@ -1,4 +1,6 @@
 import * as defaults from "../data/mock.js";
+import { isMapPoint } from "./mapLocation.js";
+import { distanceBetween, validWalkingRoute } from "./walkingRoutes.js";
 
 const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const fail = (path, reason) => { throw new Error(`${path}: ${reason}`); };
@@ -23,6 +25,10 @@ function image(value, path, nullable = false) {
 
 // Validate the existing data shapes; arrays may be empty and optional sample fields stay optional.
 function shape(value, examples, path) {
+  if (path.endsWith(".walkingRoute")) {
+    if (value !== null && !validWalkingRoute(value)) fail(path, "piyada marşrutu düzgün deyil.");
+    return;
+  }
   if (/^siteImages\./.test(path)) {
     if (value === "built-in" || value === null) return;
     image(value, path);
@@ -86,6 +92,14 @@ export function validateContent(data, translations = {}) {
   }
   ids(data.apartments, "apartments");
   ids(data.news, "news");
+  if (!isMapPoint(data.locationInfo.origin)) fail("locationInfo.origin", "koordinatları yoxlayın.");
+  const placeKeys = new Set(["origin"]);
+  for (const place of data.locationInfo.nearby) {
+    if (!/^[a-z][a-z0-9_-]*$/.test(place.key) || placeKeys.has(place.key)) fail("locationInfo.nearby", "məkan açarları təkrarlanmamalıdır.");
+    placeKeys.add(place.key);
+    if (!isMapPoint(place.location)) fail("locationInfo.nearby", "koordinatları yoxlayın.");
+    if (place.inBuilding && distanceBetween(place.location, data.locationInfo.origin) > 1) fail("locationInfo.nearby", "binadakı məkan layihənin nöqtəsində olmalıdır.");
+  }
   for (const [index, apartment] of data.apartments.entries()) {
     const path = `apartments[${index}]`;
     for (const key of ["rooms", "floor", "balconies"]) numeric(apartment[key], path + "." + key, key === "rooms" ? 1 : 0, true);

@@ -52,17 +52,9 @@ jobs:
       - if: steps.key.outputs.present == 'true'
         run: npm ci
       - if: steps.key.outputs.present == 'true'
-        name: Verify production Maps configuration
-        run: |
-          test -n "$NEXT_PUBLIC_GOOGLE_MAPS_API_KEY" || { echo "::error::NEXT_PUBLIC_GOOGLE_MAPS_API_KEY repository secret is required for route labels."; exit 1; }
-        env:
-          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
-      - if: steps.key.outputs.present == 'true'
         run: npm run build && rm -rf .next/cache && tar -czf cinarli-next.tar.gz .next
         env:
           NEXT_PUBLIC_SITE_URL: https://chinarlipark.az
-          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
-          NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID }}
           NEXT_TELEMETRY_DISABLED: '1'
       - if: steps.key.outputs.present == 'true'
         run: |

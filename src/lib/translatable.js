@@ -28,7 +28,7 @@ const hasLetters = (text) => /\p{L}/u.test(text);
 const isLink = (text) => /^(https?:|tel:|mailto:|\/|#)/.test(text);
 
 function skipped(key, path) {
-  if (SKIP_KEYS.has(key) || path[0] === "siteImages") return true;
+  if (SKIP_KEYS.has(key) || path[0] === "siteImages" || path.includes("walkingRoute")) return true;
   // Filter option values are matched against apartment fields, so they must stay as they are.
   return key === "value" && path[0] === "apartmentFilters";
 }

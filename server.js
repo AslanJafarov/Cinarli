@@ -20,6 +20,13 @@ async function prepareSite() {
     // Keep serving the saved content if it changed since the approved spreadsheet was prepared.
     console.error('[content] Excel copy update skipped; saved content unchanged:', error.message);
   }
+  try {
+    const { applySavedLocationMigration } = await import('./src/lib/savedLocationMigration.js');
+    const result = await applySavedLocationMigration();
+    if (result.status === 'applied') console.log(`[content] Map locations updated; revision ${result.revision}; backup ${result.backupFile}`);
+  } catch (error) {
+    console.error('[content] Map location update skipped; saved content unchanged:', error.message);
+  }
   return app.prepare();
 }
 

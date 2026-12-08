@@ -1,4 +1,5 @@
 // Mock data — replace with real API data later.
+import { approvedMapPlaces, mapOrigin } from "./approvedMapLocations.js";
 
 export const projectStats = [
   { value: "6", label: "bina" },
@@ -302,54 +303,10 @@ export const locationInfo = {
   title: "Hər şeyə yaxın.",
   description: "Gündəlik marşrutlarınızı qısaldan şəhər içi yerləşmə.",
   address: "3121 Abay Kunanbayev St, Baku",
-  // Abay Kunanbayev küçəsi, Dərnəgül (OpenStreetMap geocode).
-  origin: { lat: 40.4294708, lng: 49.849738 },
+  // Saved project entrance, shared by the map, saved routes and structured data.
+  origin: mapOrigin,
   nearbyTitle: "Yaxınlıqda",
-  // Nearest place per category from OpenStreetMap, at least ~400 m on foot so Google's
-  // walking embed can draw a route (closer points snap to the same road). `time` is walking time from `origin`.
-  // `types` are Google Places (New) types, used instead when GOOGLE_MAPS_API_KEY is set.
-  nearby: [
-    {
-      key: "transit",
-      label: "Metro / nəqliyyat",
-      name: "Azadlıq prospekti metro stansiyası",
-      location: { lat: 40.425962, lng: 49.842926 },
-      time: "12 dəq",
-      types: ["subway_station", "transit_station"],
-    },
-    {
-      key: "school",
-      label: "Məktəb",
-      name: "244 nömrəli məktəb",
-      location: { lat: 40.429518, lng: 49.853152 },
-      time: "5 dəq",
-      types: ["school", "primary_school", "secondary_school"],
-    },
-    {
-      key: "supermarket",
-      label: "Supermarket",
-      name: "Araz Supermarket",
-      location: { lat: 40.4269246, lng: 49.8495032 },
-      time: "6 dəq",
-      types: ["supermarket", "grocery_store"],
-    },
-    {
-      key: "park",
-      label: "Park",
-      name: "Azadlıq prospekti parkı",
-      location: { lat: 40.435333, lng: 49.843626 },
-      time: "17 dəq",
-      types: ["park"],
-    },
-    {
-      key: "clinic",
-      label: "Klinika",
-      name: "Laçın Tibb Mərkəzi",
-      location: { lat: 40.4264963, lng: 49.8501233 },
-      time: "7 dəq",
-      types: ["medical_clinic", "hospital", "doctor"],
-    },
-  ],
+  nearby: approvedMapPlaces,
   routeLabel: "Satış ofisinə marşrut",
 };
 

@@ -8,7 +8,7 @@ export default async function LocationSection() {
     content.locationInfo;
   const { ui } = content;
 
-  const places = nearby.map(({ key, label, name, time, location }) => ({ key, label, name, time, location }));
+  const places = nearby.map(({ key, label, name, time, location, walkingRoute, inBuilding }) => ({ key, label, name, time, location, walkingRoute, inBuilding }));
 
   return (
     <section
