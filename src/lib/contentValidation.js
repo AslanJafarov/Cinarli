@@ -54,8 +54,10 @@ function shape(value, examples, path) {
     const keys = new Set(templates.flatMap(Object.keys));
     for (const key of keys) {
       const fieldPath = `${path}.${key}`;
-      // Image slots added later (the logo) are missing from older saves.
-      const optional = key === "plan" || key === "position" || path === "siteImages" || templates.some((item) => !(key in item));
+      // Added metadata stays optional in old saves and newly created places,
+      // regardless of which example routes currently happen to contain it.
+      const routeMetadata = /^locationInfo\.nearby\[\d+\]$/.test(path) && ["walkingRoute", "inBuilding"].includes(key);
+      const optional = routeMetadata || key === "plan" || key === "position" || path === "siteImages" || templates.some((item) => !(key in item));
       if (!(key in value)) {
         if (!optional) fail(fieldPath, "tələb olunur.");
       } else {

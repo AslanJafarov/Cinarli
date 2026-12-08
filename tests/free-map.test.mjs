@@ -20,6 +20,7 @@ test("approved routes bind real pedestrian geometry to the reviewed pins, withou
     }
   }
   assert.equal(metro.time, "12 dəq");
+  assert.deepEqual(mapOrigin, {lat:40.4331399,lng:49.8590438});
   assert.ok(distanceBetween(metro.location, {lat:40.4256878,lng:49.860700794}) < 1);
   assert.equal(savedWalkingRoute({...mapOrigin,lat:mapOrigin.lat+0.001},metro),null);
   assert.equal(savedWalkingRoute(mapOrigin,{...metro,location:{...metro.location,lng:metro.location.lng+0.001}}),null);
@@ -46,7 +47,7 @@ test("routing uses the pedestrian service and exact saved endpoints, and rejects
     request={url,options};
     return {ok:true,json:async()=>({code:"Ok",routes:[{geometry:metro.walkingRoute.geometry,distance:1183.5,duration:900}]})};
   });
-  assert.match(request.url.href,/routing\.openstreetmap\.de\/routed-foot\/route\/v1\/foot\/49\.8564689,40\.433144;49\.860700794,40\.4256878/);
+  assert.match(request.url.href,/routing\.openstreetmap\.de\/routed-foot\/route\/v1\/foot\/49\.8590438,40\.4331399;49\.860700794,40\.4256878/);
   assert.equal(request.url.searchParams.get("geometries"),"geojson");
   assert.equal(request.options.cache,"no-store");
   assert.deepEqual(route.origin,mapOrigin);

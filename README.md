@@ -48,6 +48,8 @@ The location map loads near the viewport. If WebGL or map initialization fails, 
 
 The one-time location migration runs on server startup, creates a byte-for-byte backup under DATA_DIR/backups, and only changes the reviewed legacy pins/names. Unexpected admin edits stop that migration before writing. Applied migrations are recorded so later admin changes are preserved. Never copy a preview site.json over production data.
 
+The follow-up migration `2026-12-08-project-pin-v2` moves the project and in-building Araz to the client's shared Google listing at `40.4331399, 49.8590438` and replaces walking paths for the unchanged reviewed destinations. It preserves display times, translations and unrelated data, makes an exact backup first, and refuses unexpected pin edits.
+
 ## cPanel / Passenger deployment
 
 The site is a cPanel Node.js app (Setup Node.js App): application root `repositories/Cinarli`, startup file `server.js`, Node 24, production mode. `DATA_DIR` points at `/home/chinrlfh/cinarli-data`, outside the app folder, so deployments never touch saved content, leads or uploads. The admin credentials are environment variables on that screen.

@@ -21,7 +21,8 @@ export function updateSavedLocations(data, translations = {}) {
   if (!updated.locationInfo) return { data: updated, translations: structuredClone(translations) };
   const info = updated.locationInfo;
   const conflicts = [];
-  if (distanceBetween(info.origin, mapOrigin) > 1 && distanceBetween(info.origin, {lat:40.4294708,lng:49.849738}) > 1) conflicts.push("project entrance");
+  const knownOrigins = [mapOrigin, {lat:40.433144,lng:49.8564689}, {lat:40.4294708,lng:49.849738}];
+  if (!knownOrigins.some((point) => distanceBetween(info.origin, point) <= 1)) conflicts.push("project entrance");
   info.origin = { ...mapOrigin };
   for (const approved of approvedMapPlaces) {
     const place = info.nearby.find((item) => item.key === approved.key);

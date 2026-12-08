@@ -27,6 +27,13 @@ async function prepareSite() {
   } catch (error) {
     console.error('[content] Map location update skipped; saved content unchanged:', error.message);
   }
+  try {
+    const { applySavedProjectPinMigration } = await import('./src/lib/savedProjectPinMigration.js');
+    const result = await applySavedProjectPinMigration();
+    if (result.status === 'applied') console.log(`[content] Project pin corrected; revision ${result.revision}; backup ${result.backupFile}`);
+  } catch (error) {
+    console.error('[content] Project pin correction skipped; saved content unchanged:', error.message);
+  }
   return app.prepare();
 }
 
