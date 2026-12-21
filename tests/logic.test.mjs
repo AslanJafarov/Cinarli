@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { csvCell } from "../src/lib/csv.js";
 import { normalizePhoneDigits, formatLocalPhone, isValidLocalPhone } from "../src/lib/phone.js";
 import { calculatePayment } from "../src/lib/calculator.js";
-import { withPublicContacts } from "../src/lib/publicContacts.js";
+import { withOfficeWhatsApp, withPublicContacts } from "../src/lib/publicContacts.js";
 import { validateContent } from "../src/lib/contentValidation.js";
 import { createLeadLimiter, leadClient } from "../src/lib/leadLimit.js";
 import { readJsonBody, BodyTooLarge } from "../src/lib/requestBody.js";
@@ -60,6 +60,38 @@ test("public contacts come from the admin content; only the sample placeholder i
   assert.ok(shown.contactPage.office.details.some((detail) => /telefon/i.test(detail.label)));
   assert.equal(withOffice({ phoneHref: "tel:+99412" }).contactPage.office.phoneHref, "");
   assert.equal(withOffice({ whatsappHref: "https://wa.me/994500000000" }).contactPage.office.whatsappHref, "");
+});
+
+test("an office WhatsApp edit updates existing footer links and buttons without changing calls", () => {
+  const data = structuredClone({ ...defaults });
+  const office = data.contactPage.office;
+  const previous = "https://wa.me/994501234567";
+  office.whatsappHref = "https://wa.me/994551234567";
+  office.phoneHref = "tel:+994501234567";
+  const call = { label: "Telefon", href: office.phoneHref };
+  data.footer.links = [call, { label: "WhatsApp", href: previous }, { label: "Home", href: "/" }];
+  data.footer.actions = [{ label: "Message us", href: "https://api.whatsapp.com/send?phone=994501234567", style: "light" }];
+
+  const { footer, contactPage } = withPublicContacts(data);
+  assert.deepEqual(withOfficeWhatsApp(data).footer, footer);
+  assert.equal(contactPage.office.phoneHref, call.href);
+  assert.deepEqual(footer.links, [call, { label: "WhatsApp", href: office.whatsappHref }, data.footer.links[2]]);
+  assert.deepEqual(footer.actions, [{ ...data.footer.actions[0], href: office.whatsappHref }]);
+  assert.equal(data.footer.links[1].href, previous);
+
+  for (const disabled of ["", "https://wa.me/99412", defaults.contactPage.office.whatsappHref]) {
+    office.whatsappHref = disabled;
+    const hidden = withPublicContacts(data);
+    assert.deepEqual(hidden.footer.links, [call, data.footer.links[2]]);
+    assert.deepEqual(hidden.footer.actions, []);
+  }
+
+  office.whatsappHref = "";
+  const cleared = withOfficeWhatsApp(data);
+  assert.equal(cleared.contactPage.office.whatsappHref, "");
+  assert.ok(!JSON.stringify(cleared.footer).includes(previous));
+  cleared.contactPage.office.whatsappHref = "https://wa.me/994771234567";
+  assert.equal(withPublicContacts(cleared).footer.links[1].href, cleared.contactPage.office.whatsappHref);
 });
 
 test("valid legacy and uploaded content passes; malformed sections/IDs are rejected", () => {

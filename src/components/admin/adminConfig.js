@@ -73,7 +73,7 @@ export const MAIN_SECTIONS = [
     title: "Əlaqə və suallar",
     icon: "chat",
     summary: "Telefon, ünvan, FAQ",
-    description: "Satış ofisinin məlumatları və tez-tez verilən suallar.",
+    description: "Satış ofisinin məlumatları və tez-tez verilən suallar. Buradakı WhatsApp linki menyuda, Əlaqə səhifəsində, mobil düymələrdə və Footer-də istifadə olunur.",
     where: "Əlaqə səhifəsi",
     href: "/elaqe",
     preview: { path: "/elaqe" },

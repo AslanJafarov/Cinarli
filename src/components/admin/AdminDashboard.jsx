@@ -16,6 +16,7 @@ import SiteImagesEditor from "./SiteImagesEditor";
 import TranslationsEditor from "./TranslationsEditor";
 import { buttonClass, Icon } from "./ui";
 import { validateContent } from "../../lib/contentValidation";
+import { withOfficeWhatsApp } from "../../lib/publicContacts";
 import { LOGO_CLASS, logoStyle, siteLogo } from "../../lib/siteImages";
 
 // Keeps only sections the website knows about, falling back to the original data.
@@ -135,7 +136,7 @@ export default function AdminDashboard({
   const save = () =>
     startSaving(async () => {
       try {
-        const result = await saveSiteData(data, translations, revision);
+        const result = await saveSiteData(withOfficeWhatsApp(data), translations, revision);
         if (result?.error) throw new Error(result.error);
         setSavedData(data);
         setSavedTranslations(translations);
@@ -198,7 +199,7 @@ export default function AdminDashboard({
   };
 
   const exportJson = () => {
-    const blob = new Blob([JSON.stringify({ data, translations }, null, 2)], {
+    const blob = new Blob([JSON.stringify({ data: withOfficeWhatsApp(data), translations }, null, 2)], {
       type: "application/json",
     });
     const url = URL.createObjectURL(blob);

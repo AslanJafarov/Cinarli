@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import * as fieldTemplates from "../../data/mock";
+import { isWhatsAppLink } from "../../lib/publicContacts";
 import {
   blankLike,
   fieldLabel,
@@ -47,6 +48,13 @@ function PrimitiveInput({ id, fieldKey, value, onChange }) {
   }
 
   const text = value ?? "";
+  if (fieldKey === "href" && id.startsWith("footer-") && isWhatsAppLink(text)) {
+    return (
+      <output id={id} className="block text-sm text-[#24503a]">
+        WhatsApp linki bütün sayt üçün “Əlaqə və suallar” → “Satış ofisi” bölməsində dəyişdirilir.
+      </output>
+    );
+  }
   if (isLongText(fieldKey, text)) {
     return (
       <textarea

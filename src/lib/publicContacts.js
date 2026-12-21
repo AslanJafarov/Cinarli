@@ -4,6 +4,16 @@ import { isValidInternationalPhone } from "./phone.js";
 // number from src/data/mock.js and malformed links are hidden, so a fresh install never advertises
 // a number that reaches nobody.
 const SAMPLE_NUMBER = "994500000000";
+const WHATSAPP_LINK = /^https?:\/\/(?:wa\.me|(?:api\.)?whatsapp\.com)\/(?:send\?phone=)?\+?(\d+)(?=[/?&#]|$)/i;
+
+function whatsAppNumber(href) {
+  const match = WHATSAPP_LINK.exec(href ?? "");
+  return match && isValidInternationalPhone(`+${match[1]}`) ? match[1] : "";
+}
+
+export function isWhatsAppLink(href) {
+  return Boolean(whatsAppNumber(href));
+}
 
 function usableTel(href) {
   if (!/^tel:/i.test(href ?? "")) return false;
@@ -12,8 +22,19 @@ function usableTel(href) {
 }
 
 function usableWhatsApp(href) {
-  const match = /^https?:\/\/(?:wa\.me|(?:api\.)?whatsapp\.com)\/(?:send\?phone=)?\+?(\d+)/i.exec(href ?? "");
-  return Boolean(match) && match[1] !== SAMPLE_NUMBER && isValidInternationalPhone(`+${match[1]}`);
+  const number = whatsAppNumber(href);
+  return Boolean(number) && number !== SAMPLE_NUMBER;
+}
+
+// Older saves have independent WhatsApp URLs. Keep each row's label, order and
+// style. A cleared number leaves a hidden placeholder so the row can be reused.
+export function withOfficeWhatsApp(content) {
+  const { whatsappHref } = content.contactPage.office;
+  const href = isWhatsAppLink(whatsappHref) ? whatsappHref : `https://wa.me/${SAMPLE_NUMBER}`;
+  const sync = (links) => links.map((link) => isWhatsAppLink(link.href) ? { ...link, href } : link);
+  const footer = { ...content.footer, links: sync(content.footer.links) };
+  if (Array.isArray(footer.actions)) footer.actions = sync(footer.actions);
+  return { ...content, footer };
 }
 
 const keepLink = (link) => {
@@ -31,8 +52,9 @@ export function withPublicContacts(content) {
     if (/telefon|phone|телефон/i.test(detail.label) || /^\+?994/.test(detail.value)) return Boolean(phoneHref);
     return true;
   });
-  const footer = { ...content.footer, links: content.footer.links.filter(keepLink) };
-  if (Array.isArray(content.footer.actions)) footer.actions = content.footer.actions.filter(keepLink);
+  const { footer } = withOfficeWhatsApp(content);
+  footer.links = footer.links.filter(keepLink);
+  if (Array.isArray(footer.actions)) footer.actions = footer.actions.filter(keepLink);
   return {
     ...content,
     contactPage: { ...content.contactPage, office: { ...office, phoneHref, whatsappHref, details } },
