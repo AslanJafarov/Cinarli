@@ -93,7 +93,10 @@ export const ui = {
     imageAlt: "Tikinti gedən yaşayış binası",
   },
   payment: {
-    invalid: "Müsbət qiymət və tam ay sayı daxil edin. İlkin ödəniş 0 ilə mənzil dəyəri arasında olmalıdır.",
+    invalid: "Müsbət qiymət və tam ay sayı daxil edin.",
+    confirmPrice: "Bu mənzilin qiymətini satış ofisi ilə dəqiqləşdirin.",
+    scheduleNote: "Aylıq ödəniş təxminidir və tam manata qədər aşağı yuvarlaqlaşdırılıb. Dəqiq ödəniş qrafikini və yekun şərtləri satış ofisi ilə dəqiqləşdirin.",
+    creditDownPayment: "Daxili kredit üzrə ilkin ödəniş ({percent}%)",
     price: "Mənzil dəyəri",
     downPayment: "İlkin ödəniş",
     term: "Müddət",

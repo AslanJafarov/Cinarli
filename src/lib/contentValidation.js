@@ -128,9 +128,7 @@ export function validateContent(data, translations = {}) {
   }
   const payment = data.paymentCalculator;
   numeric(payment.price, "paymentCalculator.price", 1);
-  numeric(payment.downPayment, "paymentCalculator.downPayment");
   numeric(payment.months, "paymentCalculator.months", 1, true);
-  if (payment.downPayment > payment.price) fail("paymentCalculator.downPayment", "mənzil dəyərindən böyükdür.");
   if (!object(translations)) fail("translations", "obyekt olmalıdır.");
   for (const [locale, dictionary] of Object.entries(translations)) {
     if (!["ru", "en"].includes(locale) || !object(dictionary) || Object.values(dictionary).some((text) => typeof text !== "string")) {

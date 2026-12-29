@@ -143,7 +143,7 @@ export const TEXT_GROUPS = [
       {
         key: "paymentCalculator",
         title: "Ödəniş kalkulyatoru",
-        description: "Nümunə ödəniş planı üçün mətnlər və dəyərlər.",
+        description: "Nümunə qiymət və müddət mənzil seçilmədikdə göstərilir. Seçilmiş mənzilin ilkin ödənişi və müddəti kredit cədvəlinə əsaslanır.",
         where: "Ana səhifə, ödəniş bölməsi",
         href: "/#odenis",
         preview: { path: "/" },
@@ -263,7 +263,6 @@ const FIELD_LABELS = {
   planTitle: "Plan başlığı",
   currency: "Valyuta",
   price: "Mənzil dəyəri",
-  downPayment: "İlkin ödəniş",
   months: "Müddət (ay)",
   featured: "Son yenilik",
   date: "Tarix",

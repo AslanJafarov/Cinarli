@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { csvCell } from "../src/lib/csv.js";
 import { normalizePhoneDigits, formatLocalPhone, isValidLocalPhone } from "../src/lib/phone.js";
-import { calculatePayment } from "../src/lib/calculator.js";
+import { apartmentCreditPlan, calculatePayment, creditDownPayment } from "../src/lib/calculator.js";
 import { withOfficeWhatsApp, withPublicContacts } from "../src/lib/publicContacts.js";
 import { validateContent } from "../src/lib/contentValidation.js";
 import { createLeadLimiter, leadClient } from "../src/lib/leadLimit.js";
@@ -36,6 +36,48 @@ test("calculator recalculates and rejects invalid bounds", () => {
   assert.equal(calculatePayment(100, 100, 1).monthly, 0);
   for (const values of [[0,0,1], ["",0,1], [100,101,1], [100,-1,1], [100,0,0], [100,0,1.5], [Infinity,0,1], [100,0,""]]) {
     assert.equal(calculatePayment(...values), null, JSON.stringify(values));
+  }
+});
+
+test("apartment prices and in-house credit terms match all nine sales quotes", () => {
+  for (const [rooms, area, rate, total, percent, down, months, monthly] of [
+    [2, "82.10", 2850, 233985, 50, 116992.50, 12, 9749],
+    [2, "89.12", 2600, 231712, 40, 92684.80, 24, 5792],
+    [3, "90.65", 2650, 240222.50, 40, 96089, 24, 6005],
+    [3, "96.66", 2850, 275481, 50, 137740.50, 12, 11478],
+    [3, "113.10", 2500, 282750, 40, 113100, 24, 7068],
+    [3, "114.95", 2500, 287375, 40, 114950, 24, 7184],
+    [3, "116.35", 2550, 296692.50, 40, 118677, 24, 7417],
+    [3, "119.98", 2500, 299950, 40, 119980, 24, 7498],
+    [3, "138.30", 2400, 331920, 40, 132768, 24, 8298],
+  ]) {
+    const plan = apartmentCreditPlan({ rooms, area });
+    assert.equal(plan.price, total, area);
+    assert.equal(plan.percent, percent, area);
+    assert.equal(plan.months, months, area);
+    assert.equal(Math.round(Number(area) * 100) * rate, total * 100, area);
+    const initial = creditDownPayment(plan.price, plan.percent);
+    assert.equal(initial, down, area);
+    const result = calculatePayment(plan.price, initial, plan.months);
+    assert.equal(result.percent, percent, area);
+    assert.equal(result.remaining, total - down, area);
+    assert.equal(result.quotedMonthly, monthly, area);
+    assert.equal(result.monthly, (total - down) / months, area);
+  }
+});
+
+test("calculator only quotes matching plans and accepts decimal separators and edited prices", () => {
+  assert.equal(apartmentCreditPlan({ rooms: 2, area: "82,10" }).percent, 50);
+  assert.equal(apartmentCreditPlan({ rooms: 3, area: 113.1 }).price, 282750);
+  assert.equal(apartmentCreditPlan({ rooms: 1, area: "57.15" }), null);
+  assert.equal(apartmentCreditPlan({ rooms: 3, area: "82.10" }), null);
+  assert.equal(apartmentCreditPlan({ rooms: 2, area: "82.101" }), null);
+  assert.equal(apartmentCreditPlan(undefined), null);
+  assert.equal(creditDownPayment("185000"), 74000);
+  assert.equal(creditDownPayment("12345.67"), 4938.27);
+  assert.equal(creditDownPayment("12345.67", 50), 6172.84);
+  for (const price of ["", null, "invalid", 0, -1, Infinity]) {
+    assert.equal(creditDownPayment(price), null);
   }
 });
 

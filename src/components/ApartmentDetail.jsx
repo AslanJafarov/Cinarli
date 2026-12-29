@@ -97,7 +97,7 @@ export default async function ApartmentDetail({ apartment }) {
             </h2>
             <div className="mt-[clamp(14px,1.4vw,28px)] grid gap-[clamp(10px,1vw,20px)] sm:grid-cols-[344fr_468fr]">
               <Link
-                href={localizeHref(locale, "/#odenis")}
+                href={`${localizeHref(locale, "/")}?apartment=${encodeURIComponent(apartment.id)}#odenis`}
                 className="flex items-center justify-center h-[clamp(48px,3.9vw,76px)] cursor-pointer rounded-full bg-[#24503a] px-4 text-[clamp(12px,0.9vw,17px)] font-bold uppercase tracking-[0.03em] text-white"
               >
                 {t.calculator}

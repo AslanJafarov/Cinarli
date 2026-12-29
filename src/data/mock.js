@@ -364,8 +364,7 @@ export const paymentCalculator = {
   planTitle: "Nümunə plan",
   currency: "AZN",
   price: 185000,
-  downPayment: 37000,
-  months: 36,
+  months: 24,
 };
 
 export const constructionProgress = {

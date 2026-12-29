@@ -105,4 +105,11 @@ jobs:
       - if: steps.key.outputs.present == 'true'
         run: |
           sleep 20
-          curl -sk --max-time 30 https://chinarlipark.az/ | grep -q 'id="calc-result"' && echo "Live site serves the new build." || { echo "::warning::Live check did not find the new build yet; it may need a moment."; }
+          # The calculator result renders in the browser after it reads the apartment ID.
+          home="$RUNNER_TEMP/cinarli-home.html"
+          if curl -fsS --max-time 30 https://chinarlipark.az/ -o "$home" &&
+             grep -Fq 'id="odenis"' "$home" && grep -Fq -- "$(cat .next/BUILD_ID)" "$home"; then
+            echo "Live site serves the new build."
+          else
+            echo "::warning::Live check did not find the new build yet; it may need a moment."
+          fi

@@ -232,7 +232,10 @@ function ObjectListEditor({ idPrefix, items, template, onChange }) {
 }
 
 export function ObjectFields({ idPrefix, value, template, onChange }) {
-  const entries = Object.entries(value);
+  // Old saves include a fixed down payment. The calculator now derives it from the price.
+  const entries = Object.entries(value).filter(([key]) =>
+    !(idPrefix === "paymentCalculator" && key === "downPayment"),
+  );
   const simple = entries.filter(([, fieldValue]) => !isComplex(fieldValue));
   const complex = entries.filter(([, fieldValue]) => isComplex(fieldValue));
   const set = (key, next) => onChange({ ...value, [key]: next });
