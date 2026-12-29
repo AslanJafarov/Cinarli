@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { csvCell } from "../src/lib/csv.js";
 import { normalizePhoneDigits, formatLocalPhone, isValidLocalPhone } from "../src/lib/phone.js";
-import { apartmentCreditPlan, calculatePayment, creditDownPayment } from "../src/lib/calculator.js";
+import { apartmentCreditPlan, calculatePayment, creditDownPayment, wholeManatAmounts } from "../src/lib/calculator.js";
 import { withOfficeWhatsApp, withPublicContacts } from "../src/lib/publicContacts.js";
 import { validateContent } from "../src/lib/contentValidation.js";
 import { createLeadLimiter, leadClient } from "../src/lib/leadLimit.js";
@@ -62,7 +62,26 @@ test("apartment prices and in-house credit terms match all nine sales quotes", (
     assert.equal(result.percent, percent, area);
     assert.equal(result.remaining, total - down, area);
     assert.equal(result.monthly, monthly, area);
+    const display = wholeManatAmounts(plan.price, initial, result);
+    assert.equal(display.price, Math.round(total), area);
+    assert.equal(display.downPayment, Math.round(down), area);
+    assert.equal(display.downPayment + display.remaining, display.price, area);
+    assert.equal(display.monthly, monthly, area);
   }
+});
+
+test("show whole manat amounts without changing the underlying credit calculation", () => {
+  const plan = apartmentCreditPlan({ rooms: 2, area: "89.12" });
+  const down = creditDownPayment(plan.price, plan.percent);
+  const result = calculatePayment(plan.price, down, plan.months, plan);
+  assert.deepEqual(wholeManatAmounts(plan.price, down, result), {
+    price: 231712, downPayment: 92685, remaining: 139027, monthly: 5792,
+  });
+  assert.equal(result.remaining, 139027.20);
+  assert.equal(wholeManatAmounts(plan.price, down, calculatePayment(plan.price, down, 24)).monthly, 5793);
+  assert.deepEqual(wholeManatAmounts("", null, null), {
+    price: "", downPayment: "", remaining: null, monthly: null,
+  });
 });
 
 test("the sales quote applies only while the original price and terms match", () => {

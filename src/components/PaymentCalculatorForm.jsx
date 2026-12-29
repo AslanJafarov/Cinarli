@@ -4,21 +4,11 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "../i18n/client";
 import { formatArea, translate } from "../i18n/format";
-import { apartmentCreditPlan, calculatePayment, creditDownPayment, standardCredit } from "../lib/calculator";
+import { apartmentCreditPlan, calculatePayment, creditDownPayment, standardCredit, wholeManatAmounts } from "../lib/calculator";
 import CallbackLink from "./CallbackLink";
 
-function moneyInput(value) {
-  if (value === null) return "";
-  return Number.isInteger(value) ? String(value) : value.toFixed(2);
-}
-
-function formatNumber(value, locale) {
-  // Keep space grouping across languages and preserve fractional AZN.
-  const amount = value.toLocaleString("en-US", {
-    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).replaceAll(",", " ");
-  return locale === "en" ? amount : amount.replace(".", ",");
+function formatNumber(value) {
+  return value.toLocaleString("en-US").replaceAll(",", " ");
 }
 
 export default function PaymentCalculatorForm() {
@@ -35,7 +25,11 @@ function Calculator({ apartment, plan, initialPrice }) {
   const { locale, content } = useI18n();
   const { paymentCalculator: settings, ui } = content;
   const { formTitle, planTitle, currency } = settings;
-  const [price, setPrice] = useState(moneyInput(initialPrice));
+  const [enteredPrice, setEnteredPrice] = useState(initialPrice ?? "");
+  // Restore the exact sales price when the visitor re-enters its whole-manat display value.
+  const price = initialPrice !== null && Number(enteredPrice) === Math.round(initialPrice)
+    ? initialPrice
+    : enteredPrice;
   const [customMonths, setCustomMonths] = useState(String(settings.months));
   const confirmPrice = initialPrice === null && price === "";
   const months = confirmPrice ? "" : plan?.months ?? customMonths;
@@ -44,6 +38,7 @@ function Calculator({ apartment, plan, initialPrice }) {
   const t = ui.payment;
 
   const result = calculatePayment(price, downPayment, months, plan);
+  const display = wholeManatAmounts(price, downPayment, result);
   const valid = result !== null;
   const errors = {
     price: downPayment === null,
@@ -57,14 +52,13 @@ function Calculator({ apartment, plan, initialPrice }) {
     translate(ui.common.area, { value: formatArea(apartment.area, locale) }),
   ].join(" · ") : t.price;
   const fields = [
-    { id: "calc-price", name: "price", label: priceLabel, value: price, unit: currency, step: 0.01, onChange: setPrice },
+    { id: "calc-price", name: "price", label: priceLabel, value: display.price, unit: currency, onChange: setEnteredPrice },
     {
       id: "calc-down",
       name: "downPayment",
       label: confirmPrice ? t.downPayment : translate(t.creditDownPayment, { percent }),
-      value: moneyInput(downPayment),
+      value: display.downPayment,
       unit: currency,
-      step: 0.01,
     },
     {
       id: "calc-months",
@@ -72,14 +66,13 @@ function Calculator({ apartment, plan, initialPrice }) {
       label: t.term,
       value: months,
       unit: t.monthsUnit,
-      step: 1,
       onChange: plan || confirmPrice ? undefined : setCustomMonths,
     },
   ];
 
   const planRows = [
     [t.downPayment, valid ? `${result.percent}%` : "\u2014"],
-    [t.remaining, valid ? `${formatNumber(result.remaining, locale)} ${currency}` : "\u2014"],
+    [t.remaining, valid ? `${formatNumber(display.remaining)} ${currency}` : "\u2014"],
     [t.term, valid ? termText : "\u2014"],
   ];
 
@@ -108,9 +101,9 @@ function Calculator({ apartment, plan, initialPrice }) {
                 <input
                   id={field.id}
                   type="number"
-                  inputMode={field.step === 1 ? "numeric" : "decimal"}
-                  min={field.step}
-                  step={field.step}
+                  inputMode="numeric"
+                  min={1}
+                  step={1}
                   value={field.value}
                   readOnly={!field.onChange}
                   onChange={field.onChange ? (event) => field.onChange(event.target.value) : undefined}
@@ -146,7 +139,7 @@ function Calculator({ apartment, plan, initialPrice }) {
           {planTitle}
         </p>
         <p className="mt-[clamp(16px,2vw,40px)] text-[clamp(34px,3.5vw,68px)] leading-none max-[360px]:text-[28px]">
-          {valid ? formatNumber(result.monthly, locale) : "\u2014"} {currency}
+          {valid ? formatNumber(display.monthly) : "\u2014"} {currency}
         </p>
         <p className="mt-[clamp(6px,0.7vw,14px)] text-[clamp(13px,1.1vw,21px)] text-white/85">
           {t.monthly}

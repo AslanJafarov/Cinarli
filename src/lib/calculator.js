@@ -39,3 +39,16 @@ export function calculatePayment(price, downPayment, months, plan = null) {
   const monthly = matchesPlan ? plan.monthly : remaining / term;
   return { remaining, monthly, percent: Math.round(down / total * 100), months: term };
 }
+
+// Round only for display. Subtract the displayed amounts so two half-manat
+// instalments never add up to one manat more than the apartment price.
+export function wholeManatAmounts(price, downPayment, result) {
+  const total = price === "" || price == null ? "" : Math.round(price);
+  const down = downPayment === null ? "" : Math.round(downPayment);
+  return {
+    price: total,
+    downPayment: down,
+    remaining: result ? total - down : null,
+    monthly: result ? Math.round(result.monthly) : null,
+  };
+}
