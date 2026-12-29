@@ -43,9 +43,8 @@ function Calculator({ apartment, plan, initialPrice }) {
   const downPayment = creditDownPayment(price, percent);
   const t = ui.payment;
 
-  const result = calculatePayment(price, downPayment, months);
+  const result = calculatePayment(price, downPayment, months, plan);
   const valid = result !== null;
-  const monthly = plan ? result?.quotedMonthly : result?.monthly;
   const errors = {
     price: downPayment === null,
     months: !confirmPrice && (!Number.isInteger(Number(months)) || Number(months) <= 0),
@@ -147,7 +146,7 @@ function Calculator({ apartment, plan, initialPrice }) {
           {planTitle}
         </p>
         <p className="mt-[clamp(16px,2vw,40px)] text-[clamp(34px,3.5vw,68px)] leading-none max-[360px]:text-[28px]">
-          {valid ? formatNumber(monthly, locale) : "\u2014"} {currency}
+          {valid ? formatNumber(result.monthly, locale) : "\u2014"} {currency}
         </p>
         <p className="mt-[clamp(6px,0.7vw,14px)] text-[clamp(13px,1.1vw,21px)] text-white/85">
           {t.monthly}

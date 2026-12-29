@@ -96,7 +96,7 @@ const en = {
     payment: {
       invalid: "Enter a positive price and a whole number of months.",
       confirmPrice: "Please confirm the price of this apartment with the sales office.",
-      scheduleNote: "The estimated monthly payment is rounded down to the nearest whole manat. Confirm the exact schedule and final terms with the sales office.",
+      scheduleNote: "Confirm the payment schedule and final terms with the sales office.",
       creditDownPayment: "Down payment for in-house financing ({percent}%)",
       price: "Apartment price",
       downPayment: "Down payment",

@@ -58,12 +58,20 @@ test("apartment prices and in-house credit terms match all nine sales quotes", (
     assert.equal(Math.round(Number(area) * 100) * rate, total * 100, area);
     const initial = creditDownPayment(plan.price, plan.percent);
     assert.equal(initial, down, area);
-    const result = calculatePayment(plan.price, initial, plan.months);
+    const result = calculatePayment(plan.price, initial, plan.months, plan);
     assert.equal(result.percent, percent, area);
     assert.equal(result.remaining, total - down, area);
-    assert.equal(result.quotedMonthly, monthly, area);
-    assert.equal(result.monthly, (total - down) / months, area);
+    assert.equal(result.monthly, monthly, area);
   }
+});
+
+test("the sales quote applies only while the original price and terms match", () => {
+  const plan = apartmentCreditPlan({ rooms: 2, area: "89.12" });
+  assert.equal(calculatePayment("231712", "92684.80", 24, plan).monthly, 5792);
+  assert.equal(calculatePayment(231712, 92684.80, 24).monthly, 5792.80);
+  assert.equal(calculatePayment(240000, 96000, 24, plan).monthly, 6000);
+  assert.equal(calculatePayment(231712, 92684.80, 12, plan).monthly, 11585.60);
+  assert.equal(calculatePayment(231712, 100000, 24, plan).monthly, 5488);
 });
 
 test("calculator only quotes matching plans and accepts decimal separators and edited prices", () => {

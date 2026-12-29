@@ -1,17 +1,17 @@
 export const standardCredit = { percent: 40, months: 24 };
 const shortCredit = { percent: 50, months: 12 };
 
-// Prices in AZN and the in-house financing terms for each layout.
+// The sales table specifies the monthly amount separately from the total price.
 const apartmentPlans = [
-  { rooms: 2, area: 82.10, price: 233985, ...shortCredit },
-  { rooms: 2, area: 89.12, price: 231712, ...standardCredit },
-  { rooms: 3, area: 90.65, price: 240222.50, ...standardCredit },
-  { rooms: 3, area: 96.66, price: 275481, ...shortCredit },
-  { rooms: 3, area: 113.10, price: 282750, ...standardCredit },
-  { rooms: 3, area: 114.95, price: 287375, ...standardCredit },
-  { rooms: 3, area: 116.35, price: 296692.50, ...standardCredit },
-  { rooms: 3, area: 119.98, price: 299950, ...standardCredit },
-  { rooms: 3, area: 138.30, price: 331920, ...standardCredit },
+  { rooms: 2, area: 82.10, price: 233985, monthly: 9749, ...shortCredit },
+  { rooms: 2, area: 89.12, price: 231712, monthly: 5792, ...standardCredit },
+  { rooms: 3, area: 90.65, price: 240222.50, monthly: 6005, ...standardCredit },
+  { rooms: 3, area: 96.66, price: 275481, monthly: 11478, ...shortCredit },
+  { rooms: 3, area: 113.10, price: 282750, monthly: 7068, ...standardCredit },
+  { rooms: 3, area: 114.95, price: 287375, monthly: 7184, ...standardCredit },
+  { rooms: 3, area: 116.35, price: 296692.50, monthly: 7417, ...standardCredit },
+  { rooms: 3, area: 119.98, price: 299950, monthly: 7498, ...standardCredit },
+  { rooms: 3, area: 138.30, price: 331920, monthly: 8298, ...standardCredit },
 ];
 
 export function apartmentCreditPlan(apartment) {
@@ -28,13 +28,14 @@ export function creditDownPayment(price, percent = standardCredit.percent) {
   return Math.round(totalQepik * percent / 100) / 100;
 }
 
-export function calculatePayment(price, downPayment, months) {
+export function calculatePayment(price, downPayment, months, plan = null) {
   const values = [price, downPayment, months];
   if (values.some((value) => value === "" || value === null || !Number.isFinite(Number(value)))) return null;
   const [total, down, term] = values.map(Number);
   if (total <= 0 || down < 0 || down > total || !Number.isInteger(term) || term <= 0) return null;
   const remaining = total - down;
-  const monthly = remaining / term;
-  // The sales table rounds only the quoted monthly amount down to whole AZN.
-  return { remaining, monthly, quotedMonthly: Math.floor(monthly), percent: Math.round(down / total * 100), months: term };
+  const matchesPlan = plan && total === plan.price && term === plan.months &&
+    down === creditDownPayment(total, plan.percent);
+  const monthly = matchesPlan ? plan.monthly : remaining / term;
+  return { remaining, monthly, percent: Math.round(down / total * 100), months: term };
 }
